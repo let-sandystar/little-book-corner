@@ -42,6 +42,7 @@ next-env.d.ts
 
 # Storybook build
 storybook-static
+debug-storybook.log
 
 # OS files
 .DS_Store
