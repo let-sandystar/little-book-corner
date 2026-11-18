@@ -1,0 +1,24 @@
+[16:26:59.985] [INFO] storybook v10.6.7
+[16:27:00.828] [DEBUG] Command "yarn.cmd" not found, trying next variation...
+[16:27:00.892] [DEBUG] Command "yarn.exe" not found, trying next variation...
+[16:27:00.964] [DEBUG] Command "yarn.ps1" not found, trying next variation...
+[16:27:01.094] [DEBUG] Command "pnpm.cmd" not found, trying next variation...
+[16:27:01.159] [DEBUG] Command "pnpm.exe" not found, trying next variation...
+[16:27:01.221] [DEBUG] Command "pnpm.ps1" not found, trying next variation...
+[16:27:01.734] [DEBUG] Getting package.json info for C:/Users/sandr/MI_koder/exjobb/littlebookcorner/package.json...
+[16:27:02.651] [INFO] Storybook collects completely anonymous usage telemetry. We use it to shape Storybook's roadmap and prioritize features. You can learn more, including how to opt out, at https://storybook.js.org/telemetry
+[16:27:02.857] [DEBUG] Could not determine @babel/preset-env version in use. In case of runtime errors with @babel/preset-env, you may need to set the babelRemoveBugfixes feature flag in your `main.ts` file.
+[16:27:03.412] [ERROR] [38;2;241;97;97mTypeError: fi.union is not a function[39m
+    at Object.<anonymous> (.\node_modules\chromatic\dist\execa-CAfwkZFj.cjs:20:173)
+    at Module._compile (node:internal/modules/cjs/loader:1521:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+    at Module.load (node:internal/modules/cjs/loader:1266:32)
+    at Module._load (node:internal/modules/cjs/loader:1091:12)
+    at Module.require (node:internal/modules/cjs/loader:1289:19)
+    at mod.require (.\node_modules\next\dist\server\require-hook.js:79:28)
+    at require (node:internal/modules/helpers:182:18)
+    at Object.<anonymous> (.\node_modules\chromatic\dist\statsPaths-Cs6rIF7k.cjs:3:162)
+    at Module._compile (node:internal/modules/cjs/loader:1521:14)
+[16:27:03.414] [WARN] Broken build, fix the error above.
+You may need to refresh the browser.
+[16:27:07.452] [PROMPT] Would you like to send anonymous crash reports to improve Storybook and fix bugs faster? {"choice":false}
