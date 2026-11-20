@@ -1,0 +1,26 @@
+:root {
+  /********** Spacing  **********/
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /********** Base HEX Colors  **********/
+  --color-primary: #4d65b4;
+  --color-secondary: #fbb954;
+
+  --color-bg: #484a77;
+  --color-bg-darker: #323353;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #313638;
+  --color-text-yellow: #fbb954;
+
+  /********** Semantic colors  **********/
+  --success-bg: #1ebc73;
+  --warning-bg: #f9c22b;
+  --danger-bg: #b33831;
+}
