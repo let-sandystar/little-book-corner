@@ -9,18 +9,20 @@
   --radius-md: 8px;
 
   /********** Base HEX Colors  **********/
-  --color-primary: #4d65b4;
+  --color-primary: #4d6eb4;
   --color-secondary: #fbb954;
 
-  --color-bg: #484a77;
+  --color-bg: #dcc9a0;
   --color-bg-darker: #323353;
+
+  --color-border: #313638;
 
   --color-text-primary: #ffffff;
   --color-text-secondary: #313638;
   --color-text-yellow: #fbb954;
 
   /********** Semantic colors  **********/
-  --success-bg: #1ebc73;
+  --success-bg: #165a4c;
   --warning-bg: #f9c22b;
   --danger-bg: #b33831;
 }
