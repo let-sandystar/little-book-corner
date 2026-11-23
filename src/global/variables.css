@@ -13,16 +13,21 @@
   --color-secondary: #fbb954;
 
   --color-bg: #dcc9a0;
+  --color-bg-lighter: #ffffff;
   --color-bg-darker: #323353;
 
-  --color-border: #313638;
-
   --color-text-primary: #ffffff;
-  --color-text-secondary: #313638;
+  --color-text-secondary: #000000;
   --color-text-yellow: #fbb954;
 
   /********** Semantic colors  **********/
-  --success-bg: #165a4c;
-  --warning-bg: #f9c22b;
-  --danger-bg: #b33831;
+  --color-success: #165a4c;
+  --color-warning: #f9c22b;
+  --color-danger: #b33831;
+
+  /********** Borders  **********/
+  --border-ligther: #313638;
+  --border-dark: #222627;
+  --shadow-offset: 4px;
+  --border-width: 2px;
 }
