@@ -25,6 +25,7 @@ const InputField = ({
         value={value}
         onChange={onChange}
         aria-invalid={!!error}
+        aria-describedby={error ? `${id}-error` : undefined}
         disabled={disabled}
       />
 
