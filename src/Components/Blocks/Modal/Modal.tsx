@@ -20,7 +20,12 @@ const Modal = ({
       className={styles.Backdrop}
       onClick={closeModalOnBackgroundClick ? closeCallback : undefined}
     >
-      <div className={styles.Modal} onClick={(e) => e.stopPropagation()}>
+      <div
+        className={styles.Modal}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+      >
         <div className={styles.Header}>
           <div>
             {title && <h2>{title}</h2>}
@@ -31,6 +36,7 @@ const Modal = ({
             buttonType="danger"
             size="xsmall"
             onClick={closeCallback}
+            ariaLabel="Close modal"
           />
         </div>
 
