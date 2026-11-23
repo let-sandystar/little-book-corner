@@ -11,7 +11,7 @@
 
   &:active {
     transform: translateY(2px);
-    box-shadow: 0 var(--border-width) 0 var(--border-ligther);
+    box-shadow: 0 var(--border-width) 0 var(--border-lighter);
   }
 }
 
@@ -43,11 +43,11 @@
   background-color: var(--color-primary);
 
   &:hover {
-    background-color: #4d9be6;
+    background-color: var(--color-primary-lighter);
   }
 
   &:active {
-    background-color: #3a76ad;
+    background-color: var(--color-primary-dark);
   }
 }
 
@@ -56,11 +56,11 @@
   color: var(--color-text-secondary);
 
   &:hover {
-    background-color: #f8bf69;
+    background-color: var(--color-warning);
   }
 
   &:active {
-    background-color: #f79617;
+    background-color: var(--color-secondary-dark);
   }
 }
 
@@ -68,11 +68,11 @@
   background-color: var(--color-success);
 
   &:hover {
-    background-color: #239063;
+    background-color: var(--color-success-lighter);
   }
 
   &:active {
-    background-color: #0b5e65;
+    background-color: var(--color-success-dark);
   }
 }
 
@@ -80,10 +80,10 @@
   background-color: var(--color-danger);
 
   &:hover {
-    background-color: #e83b3b;
+    background-color: var(--color-danger-lighter);
   }
 
   &:active {
-    background-color: #6e2727;
+    background-color: var(--color-danger-dark);
   }
 }

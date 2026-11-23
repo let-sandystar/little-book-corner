@@ -10,12 +10,13 @@
 
   /********** Base HEX Colors  **********/
   --color-primary: #4d6eb4;
+  --color-primary-lighter: #4d9be6;
   --color-primary-dark: #405d99;
   --color-secondary: #fbb954;
   --color-secondary-dark: #e3a343;
 
   --color-bg: #dcc9a0;
-  --color-bg-ligther: #ffffff;
+  --color-bg-lighter: #ffffff;
   --color-bg-darker: #323353;
 
   --color-text-primary: #ffffff;
@@ -24,13 +25,15 @@
 
   /********** Semantic colors  **********/
   --color-success: #165a4c;
+  --color-success-lighter: #239063;
   --color-success-dark: #10453a;
   --color-warning: #f9c22b;
   --color-danger: #b33831;
+  --color-danger-lighter: #e83b3b;
   --color-danger-dark: #6e2727;
 
   /********** Borders  **********/
-  --border-ligther: #313638;
+  --border-lighter: #313638;
   --border-dark: #222627;
   --shadow-offset: 4px;
   --border-width: 2px;

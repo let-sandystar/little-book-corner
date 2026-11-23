@@ -10,7 +10,7 @@
   height: 32px;
 
   background: #e8e0d5;
-  border: 2px solid var(--border-ligther);
+  border: 2px solid var(--border-lighter);
 
   overflow: hidden;
 }

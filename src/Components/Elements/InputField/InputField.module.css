@@ -27,11 +27,11 @@
   height: 50px;
   border: 2px solid var(--border-dark);
   padding-inline: var(--spacing-md);
-  background-color: var(--color-bg-ligther);
+  background-color: var(--color-bg-lighter);
   color: var(--color-text-secondary);
 
   &:hover {
-    border: 1px solid var(--border-ligther);
+    border: 1px solid var(--border-lighter);
   }
   &:active {
     color: #222222;

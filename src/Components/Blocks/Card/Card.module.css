@@ -1,9 +1,9 @@
 .Card {
-  background: var(--color-bg-ligther);
+  background: var(--color-bg-lighter);
   color: var(--color-text-secondary);
-  border: var(--border-width) solid var(--border-ligther);
+  border: var(--border-width) solid var(--border-lighter);
 
-  box-shadow: 0 var(--shadow-offset) 0 var(--border-ligther);
+  box-shadow: 0 var(--shadow-offset) 0 var(--border-lighter);
 
   padding: var(--spacing-md);
 }
