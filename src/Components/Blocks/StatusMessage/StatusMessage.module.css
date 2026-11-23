@@ -1,0 +1,49 @@
+.StatusMessage {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+
+  background-color: var(--color-bg-lighter);
+  color: var(--color-text-secondary);
+  border: 2px solid var(--border-dark);
+  box-shadow: 0 var(--shadow-offset) 0 var(--border-dark);
+
+  &.theme-primary {
+    border-left: 8px solid var(--color-primary);
+    .title {
+      color: var(--color-primary);
+    }
+  }
+  &.theme-secondary {
+    border-left: 8px solid var(--color-warning);
+    .title {
+      color: var(--color-warning);
+    }
+  }
+  &.theme-success {
+    border-left: 8px solid var(--color-success);
+
+    .title {
+      color: var(--color-success);
+    }
+  }
+  &.theme-danger {
+    border-left: 8px solid var(---color-danger);
+
+    .title {
+      color: var(--color-danger);
+    }
+  }
+}
+
+.title {
+  font-weight: bold;
+  font-size: 1.25rem;
+  margin: 0px;
+}
+
+.text {
+  margin: 0px;
+}
