@@ -1,0 +1,55 @@
+.Backdrop {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-lg);
+
+  background: rgb(0 0 0 / 25%);
+}
+
+.Modal {
+  width: 100%;
+  max-width: 600px;
+  background-color: var(--color-bg-lighter);
+  color: var(--color-text-secondary);
+
+  border: var(--border-width-thicker) solid var(--border-dark);
+
+  box-shadow: 0 var(--shadow-offset) 0 var(--border-dark);
+
+  min-width: 400px;
+}
+
+.Body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding: 24px;
+}
+
+.Header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  padding: 24px;
+
+  border-bottom: 2px solid var(--border-dark);
+  background-color: #f3ece4;
+}
+
+.Footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+
+  margin-top: 24px;
+  padding: 24px;
+
+  background-color: #f3ece4;
+  border-top: 2px solid var(--border-dark);
+}
