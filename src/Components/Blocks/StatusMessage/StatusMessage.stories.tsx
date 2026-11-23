@@ -3,7 +3,7 @@ import StatusMessage from "./StatusMessage";
 import { StatusMessageTheme } from "./StatusMessage.definition";
 
 const meta: Meta<typeof StatusMessage> = {
-  title: "blocks StatusMessage",
+  title: "Blocks/StatusMessage",
   component: StatusMessage,
   argTypes: {
     theme: { control: "select", options: Object.keys(StatusMessageTheme) },
