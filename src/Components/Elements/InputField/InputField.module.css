@@ -27,7 +27,7 @@
   height: 50px;
   border: 2px solid var(--border-dark);
   padding-inline: var(--spacing-md);
-  background-color: var(--color-bg-lighter);
+  background-color: var(--color-bg-ligther);
   color: var(--color-text-secondary);
 
   &:hover {
