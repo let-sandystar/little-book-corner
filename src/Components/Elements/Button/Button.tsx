@@ -1,7 +1,7 @@
 import type { IButtonProps } from "./Button.definition";
 import styles from "./button.module.css";
 
-export const Button = ({
+const Button = ({
   onClick,
   label,
   size = "medium",
