@@ -17,6 +17,10 @@ const Progressbar = ({
         <div
           className={`${styles.Fill} ${styles[barFillType]}`}
           style={{ width: `${progress}%` }}
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
         />
       </div>
     </div>
