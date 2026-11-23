@@ -10,7 +10,9 @@
 
   /********** Base HEX Colors  **********/
   --color-primary: #4d6eb4;
+  --color-primary-dark: #405d99;
   --color-secondary: #fbb954;
+  --color-secondary-dark: #e3a343;
 
   --color-bg: #dcc9a0;
   --color-bg-ligther: #ffffff;
@@ -22,8 +24,10 @@
 
   /********** Semantic colors  **********/
   --color-success: #165a4c;
+  --color-success-dark: #10453a;
   --color-warning: #f9c22b;
   --color-danger: #b33831;
+  --color-danger-dark: #6e2727;
 
   /********** Borders  **********/
   --border-ligther: #313638;
