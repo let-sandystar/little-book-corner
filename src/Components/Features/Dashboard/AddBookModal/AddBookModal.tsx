@@ -11,7 +11,12 @@ interface IAddBookModal {
 }
 
 const AddBookModal = ({ show, onClose, onSave }: IAddBookModal) => {
-  const { register, handleSubmit, reset } = useForm<AddBookForm>();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<AddBookForm>();
 
   const onSubmit = (data: AddBookForm) => {
     const newBook: ReadingBook = {
@@ -38,11 +43,13 @@ const AddBookModal = ({ show, onClose, onSave }: IAddBookModal) => {
       children={
         <>
           <InputField
+            error={errors.title?.message}
             type="text"
             label="Title"
             {...register("title", { required: "Title is required" })}
           />
           <InputField
+            error={errors.author?.message}
             type="text"
             label="Author"
             {...register("author", {
@@ -50,6 +57,7 @@ const AddBookModal = ({ show, onClose, onSave }: IAddBookModal) => {
             })}
           />
           <InputField
+            error={errors.pages?.message}
             type="number"
             label="Pages"
             {...register("pages", {
