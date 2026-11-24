@@ -5,7 +5,7 @@
   align-items: center;
   padding: 20px;
 
-  background-color: var(--color-bg-lighter);
+  background-color: var(--color-bg-light);
   color: var(--color-text-secondary);
   border: 2px solid var(--border-dark);
   box-shadow: 0 var(--shadow-offset) 0 var(--border-dark);

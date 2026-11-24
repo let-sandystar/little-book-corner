@@ -13,7 +13,7 @@
 .Modal {
   width: 100%;
   max-width: 600px;
-  background-color: var(--color-bg-lighter);
+  background-color: var(--color-bg-light);
   color: var(--color-text-secondary);
 
   border: var(--border-width-thicker) solid var(--border-dark);
