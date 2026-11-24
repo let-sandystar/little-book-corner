@@ -1,18 +1,18 @@
 export interface Book {
   id: number;
   title: string;
-  author: string;
-  publisher: string;
-  releaseDate: string;
+  author: string[];
+  publisher?: string;
+  releaseDate?: string;
   totalPages: number;
-  imgUrl: string;
-  genre: string;
+  imgUrl?: string;
+  genres: string[];
 }
 
 export interface ReadingBook extends Book {
   currentPage: number;
   startedAt: string;
-  targetDate: string;
+  targetDate?: string;
 }
 
 export interface FinishedBook extends Book {
