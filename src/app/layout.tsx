@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Pixelify_Sans, Geist_Pixel } from "next/font/google";
+import { Geist_Pixel, Silkscreen } from "next/font/google";
 import "./globals.css";
 
-const pixelify = Pixelify_Sans({
-  variable: "--font-pixelify",
+const silkscreen = Silkscreen({
+  variable: "--font-silkscreen",
   subsets: ["latin"],
+  weight: "400",
 });
 
 const geistPixel = Geist_Pixel({
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistPixel.variable} ${pixelify.variable}`}>
+    <html lang="en" className={`${geistPixel.variable} ${silkscreen.variable}`}>
       <body>{children}</body>
     </html>
   );
