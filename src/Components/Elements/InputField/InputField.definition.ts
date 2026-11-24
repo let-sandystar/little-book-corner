@@ -5,6 +5,7 @@ export const inputType = {
   number: "number",
   search: "search",
   file: "file",
+  date: "date",
 };
 
 export interface IInputFieldProps extends InputHTMLAttributes<HTMLInputElement> {

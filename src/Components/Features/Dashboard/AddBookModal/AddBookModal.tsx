@@ -20,8 +20,8 @@ const AddBookModal = ({ show, onClose, onSave }: IAddBookModal) => {
       author: [data.author],
       totalPages: data.pages,
       genres: [`${data.genre}`],
-      currentPage: 0,
-      startedAt: new Date().toISOString(),
+      currentPage: data.currentPage || 0,
+      startedAt: data.startedAt || new Date().toLocaleDateString("sv-SE"),
     };
 
     onSave(newBook);
@@ -59,6 +59,16 @@ const AddBookModal = ({ show, onClose, onSave }: IAddBookModal) => {
             })}
           />
           <InputField type="text" label="Genre" {...register("genre")} />
+          <InputField
+            type="date"
+            label="Started at"
+            {...register("startedAt")}
+          />
+          <InputField
+            type="number"
+            label="Current page"
+            {...register("currentPage")}
+          />
           <InputField
             type="file"
             label="Image"

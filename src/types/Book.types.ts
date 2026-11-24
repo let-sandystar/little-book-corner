@@ -30,4 +30,6 @@ export interface AddBookForm {
   pages: number;
   genre?: string[];
   image?: string;
+  startedAt?: string;
+  currentPage?: number;
 }

@@ -56,8 +56,7 @@ const CurrentReadingCard = ({
           {/* replace with placeholder image*/}
           <h2>{readingBook.title}</h2>
           <p>
-            by {readingBook.author} • started reading:{" "}
-            {new Date(readingBook.startedAt).toLocaleDateString("sv-SE")}
+            by {readingBook.author} • started reading: {readingBook.startedAt}
           </p>
           <Card
             className={style.Progress}
