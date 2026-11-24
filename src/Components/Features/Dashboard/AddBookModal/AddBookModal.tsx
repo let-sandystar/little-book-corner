@@ -1,19 +1,32 @@
 import Modal from "@/Components/Blocks/Modal/Modal";
 import Button from "@/Components/Elements/Button/Button";
 import InputField from "@/Components/Elements/InputField/InputField";
-import { AddBookForm } from "@/types/Book.types";
+import { AddBookForm, ReadingBook } from "@/types/Book.types";
 import { useForm } from "react-hook-form";
 
 interface IAddBookModal {
   show: boolean;
   onClose: () => void;
+  onSave: (book: ReadingBook) => void;
 }
 
-const AddBookModal = ({ show, onClose }: IAddBookModal) => {
-  const { register, handleSubmit } = useForm<AddBookForm>();
+const AddBookModal = ({ show, onClose, onSave }: IAddBookModal) => {
+  const { register, handleSubmit, reset } = useForm<AddBookForm>();
 
   const onSubmit = (data: AddBookForm) => {
+    const newBook: ReadingBook = {
+      id: Date.now(),
+      title: data.title,
+      author: [data.author],
+      totalPages: data.pages,
+      genres: [`${data.genre}`],
+      currentPage: 0,
+      startedAt: new Date().toISOString(),
+    };
+
+    onSave(newBook);
     console.log(data);
+    reset();
     onClose();
   };
 

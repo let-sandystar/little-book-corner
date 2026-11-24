@@ -1,20 +1,18 @@
-"use client";
-
 import Card from "@/Components/Blocks/Card/Card";
 import Button from "@/Components/Elements/Button/Button";
 import Progressbar from "@/Components/Elements/Progressbar/Progressbar";
 import { ReadingBook } from "@/types/Book.types";
 import style from "./CurrentReadingCard.module.css";
-import { useState } from "react";
-import AddBookModal from "../AddBookModal/AddBookModal";
 
 interface ICurrentReadingCardProps {
   readingBook?: ReadingBook;
+  onAddBook: () => void;
 }
 
-const CurrentReadingCard = ({ readingBook }: ICurrentReadingCardProps) => {
-  const [showModal, setShowModal] = useState(false);
-
+const CurrentReadingCard = ({
+  readingBook,
+  onAddBook,
+}: ICurrentReadingCardProps) => {
   if (!readingBook) {
     return (
       <>
@@ -26,12 +24,10 @@ const CurrentReadingCard = ({ readingBook }: ICurrentReadingCardProps) => {
                 You don't have a book in progress right now. Do you want to add
                 one?
               </p>
-              <Button label="Add book" onClick={() => setShowModal(true)} />
+              <Button label="Add book" onClick={onAddBook} />
             </>
           }
         />
-
-        <AddBookModal show={showModal} onClose={() => setShowModal(false)} />
       </>
     );
   }
@@ -60,7 +56,8 @@ const CurrentReadingCard = ({ readingBook }: ICurrentReadingCardProps) => {
           {/* replace with placeholder image*/}
           <h2>{readingBook.title}</h2>
           <p>
-            by {readingBook.author} • started reading: {readingBook.startedAt}
+            by {readingBook.author} • started reading:{" "}
+            {new Date(readingBook.startedAt).toLocaleDateString("sv-SE")}
           </p>
           <Card
             className={style.Progress}
