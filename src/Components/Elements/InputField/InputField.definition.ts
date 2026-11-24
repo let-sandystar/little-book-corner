@@ -1,10 +1,6 @@
-export interface IInputFieldProps {
+import { InputHTMLAttributes } from "react";
+
+export interface IInputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
-  placeholder?: string;
-  id?: string;
-  name?: string;
-  value?: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   error?: string;
-  disabled?: boolean;
 }

@@ -1,16 +1,7 @@
 import type { IInputFieldProps } from "./InputField.definition";
 import styles from "./InputField.module.css";
 
-const InputField = ({
-  label,
-  placeholder,
-  value,
-  name,
-  id,
-  error,
-  disabled = false,
-  onChange,
-}: IInputFieldProps) => {
+const InputField = ({ label, error, id, ...inputProps }: IInputFieldProps) => {
   return (
     <div className={`${styles.Wrapper} ${error ? `${styles.Error}` : ""}`}>
       <label htmlFor={id} className={`${styles.Label}`}>
@@ -18,15 +9,10 @@ const InputField = ({
       </label>
       <input
         id={id}
-        name={name}
         className={styles.Input}
-        type="text"
-        placeholder={placeholder}
-        value={value}
-        onChange={onChange}
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
-        disabled={disabled}
+        {...inputProps}
       />
 
       {error && (
