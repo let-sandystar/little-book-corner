@@ -1,28 +1,38 @@
+"use client";
+
 import Card from "@/Components/Blocks/Card/Card";
 import Button from "@/Components/Elements/Button/Button";
 import Progressbar from "@/Components/Elements/Progressbar/Progressbar";
 import { ReadingBook } from "@/types/Book.types";
 import style from "./CurrentReadingCard.module.css";
+import { useState } from "react";
+import AddBookModal from "../AddBookModal/AddBookModal";
 
 interface ICurrentReadingCardProps {
   readingBook?: ReadingBook;
 }
 
 const CurrentReadingCard = ({ readingBook }: ICurrentReadingCardProps) => {
+  const [showModal, setShowModal] = useState(false);
+
   if (!readingBook) {
     return (
-      <Card
-        children={
-          <>
-            <h2>Current book</h2>
-            <p>
-              You don't have a book in progress right now. Do you want to add
-              one?
-            </p>
-            <Button label="Add book" />
-          </>
-        }
-      />
+      <>
+        <Card
+          children={
+            <>
+              <h2>Current book</h2>
+              <p>
+                You don't have a book in progress right now. Do you want to add
+                one?
+              </p>
+              <Button label="Add book" onClick={() => setShowModal(true)} />
+            </>
+          }
+        />
+
+        <AddBookModal show={showModal} onClose={() => setShowModal(false)} />
+      </>
     );
   }
 
