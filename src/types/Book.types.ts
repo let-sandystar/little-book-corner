@@ -23,3 +23,11 @@ export interface FinishedBook extends Book {
 export interface TBRBook extends Book {
   addedAt: string;
 }
+
+export interface AddBookForm {
+  title: string;
+  author: string;
+  pages: number;
+  genre?: string[];
+  image?: string;
+}
