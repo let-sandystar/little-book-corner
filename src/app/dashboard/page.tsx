@@ -1,5 +1,6 @@
 "use client";
-import AddBookModal from "@/Components/Features/Dashboard/AddBookModal/AddBookModal";
+
+import CurrentBookFormModal from "@/Components/Features/Dashboard/CurrentBookFormModal/CurrentBookFormModal";
 import LogProgressModal from "@/Components/Features/Dashboard/AddPagesModal/LogProgressModal";
 import CurrentReadingCard from "@/Components/Features/Dashboard/CurrentReading/CurrentReadingCard";
 import useLocalStorage from "@/hooks/useLocalStorage";
@@ -21,21 +22,31 @@ export default function Dashboard() {
         readingBook={readingBook}
         onAddBook={() => setActiveModal("addBook")}
         onLogProgress={() => setActiveModal("logProgress")}
+        onEdit={() => setActiveModal("editBook")}
       />
 
-      <AddBookModal
+      <CurrentBookFormModal
         show={activeModal === "addBook"}
         onClose={() => setActiveModal(null)}
         onSave={setReadingBook}
       />
 
       {readingBook && (
-        <LogProgressModal
-          show={activeModal === "logProgress"}
-          onClose={() => setActiveModal(null)}
-          onSave={setReadingBook}
-          readingBook={readingBook}
-        />
+        <>
+          <CurrentBookFormModal
+            show={activeModal === "editBook"}
+            onClose={() => setActiveModal(null)}
+            onSave={setReadingBook}
+            defaultBook={readingBook}
+          />
+
+          <LogProgressModal
+            show={activeModal === "logProgress"}
+            onClose={() => setActiveModal(null)}
+            onSave={setReadingBook}
+            readingBook={readingBook}
+          />
+        </>
       )}
     </main>
   );

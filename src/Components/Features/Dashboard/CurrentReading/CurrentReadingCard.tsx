@@ -8,12 +8,14 @@ interface ICurrentReadingCardProps {
   readingBook?: ReadingBook;
   onAddBook: () => void;
   onLogProgress: () => void;
+  onEdit: () => void;
 }
 
 const CurrentReadingCard = ({
   readingBook,
   onAddBook,
   onLogProgress,
+  onEdit,
 }: ICurrentReadingCardProps) => {
   if (!readingBook) {
     return (
@@ -77,7 +79,12 @@ const CurrentReadingCard = ({
               type="button"
               onClick={onLogProgress}
             />
-            <Button label="Edit book" type="button" buttonType="secondary" />
+            <Button
+              label="Edit book"
+              type="button"
+              buttonType="secondary"
+              onClick={onEdit}
+            />
           </div>
         </>
       }
