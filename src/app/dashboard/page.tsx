@@ -10,28 +10,29 @@ export default function Dashboard() {
   const [readingBook, setReadingBook] = useLocalStorage<
     ReadingBook | undefined
   >("currentBook", undefined);
-  const [showModal, setShowModal] = useState(false);
-  const [showLogProgressModal, setShowLogProgressModal] = useState(false);
+
+  type ModalType = "addBook" | "logProgress" | "editBook" | null;
+  const [activeModal, setActiveModal] = useState<ModalType>(null);
 
   return (
     <main>
       <h1>Dashboard</h1>
       <CurrentReadingCard
         readingBook={readingBook}
-        onAddBook={() => setShowModal(true)}
-        onLogProgress={() => setShowLogProgressModal(true)}
+        onAddBook={() => setActiveModal("addBook")}
+        onLogProgress={() => setActiveModal("logProgress")}
       />
 
       <AddBookModal
-        show={showModal}
-        onClose={() => setShowModal(false)}
+        show={activeModal === "addBook"}
+        onClose={() => setActiveModal(null)}
         onSave={setReadingBook}
       />
 
       {readingBook && (
         <LogProgressModal
-          show={showLogProgressModal}
-          onClose={() => setShowLogProgressModal(false)}
+          show={activeModal === "logProgress"}
+          onClose={() => setActiveModal(null)}
           onSave={setReadingBook}
           readingBook={readingBook}
         />
