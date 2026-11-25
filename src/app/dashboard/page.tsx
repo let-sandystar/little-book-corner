@@ -6,6 +6,7 @@ import CurrentReadingCard from "@/Components/Features/Dashboard/CurrentReading/C
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { ReadingBook } from "@/types/Book.types";
 import { useState } from "react";
+import ConfirmDeleteModal from "@/Components/Features/Dashboard/ConfirmDeleteModal/ConfirmDeleteModal";
 
 export default function Dashboard() {
   const [readingBook, setReadingBook] = useLocalStorage<ReadingBook | null>(
@@ -13,7 +14,7 @@ export default function Dashboard() {
     null,
   );
 
-  type ModalType = "addBook" | "logProgress" | "editBook" | null;
+  type ModalType = "addBook" | "logProgress" | "editBook" | "deleteBook" | null;
   const [activeModal, setActiveModal] = useState<ModalType>(null);
 
   return (
@@ -30,7 +31,7 @@ export default function Dashboard() {
         show={activeModal === "addBook"}
         onClose={() => setActiveModal(null)}
         onSave={setReadingBook}
-        onDelete={() => setReadingBook(null)}
+        onDelete={() => setActiveModal("deleteBook")}
       />
 
       {readingBook && (
@@ -40,7 +41,7 @@ export default function Dashboard() {
             onClose={() => setActiveModal(null)}
             onSave={setReadingBook}
             defaultBook={readingBook}
-            onDelete={() => setReadingBook(null)}
+            onDelete={() => setActiveModal("deleteBook")}
           />
 
           <LogProgressModal
@@ -48,6 +49,16 @@ export default function Dashboard() {
             onClose={() => setActiveModal(null)}
             onSave={setReadingBook}
             readingBook={readingBook}
+          />
+
+          <ConfirmDeleteModal
+            object={readingBook?.title}
+            show={activeModal === "deleteBook"}
+            onClose={() => setActiveModal(null)}
+            onConfirm={() => {
+              setReadingBook(null);
+              setActiveModal(null);
+            }}
           />
         </>
       )}
