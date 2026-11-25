@@ -24,14 +24,15 @@ export interface TBRBook extends Book {
   addedAt: string;
 }
 
-export interface AddBookForm {
+export interface CurrentBookForm {
   title: string;
   author: string;
   pages: number;
-  genre?: string[];
+  genre?: string;
   image?: string;
   startedAt?: string;
   currentPage?: number;
+  totalPages?: number;
 }
 
 export interface LogProgressForm {
