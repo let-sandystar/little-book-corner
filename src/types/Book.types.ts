@@ -33,3 +33,7 @@ export interface AddBookForm {
   startedAt?: string;
   currentPage?: number;
 }
+
+export interface LogProgressForm {
+  currentPage: number;
+}
