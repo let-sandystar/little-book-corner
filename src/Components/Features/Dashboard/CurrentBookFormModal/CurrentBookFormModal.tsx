@@ -1,30 +1,50 @@
 import Modal from "@/Components/Blocks/Modal/Modal";
 import Button from "@/Components/Elements/Button/Button";
 import InputField from "@/Components/Elements/InputField/InputField";
-import { AddBookForm, ReadingBook } from "@/types/Book.types";
+import { CurrentBookForm, ReadingBook } from "@/types/Book.types";
 import { useForm } from "react-hook-form";
 
-interface IAddBookModal {
+interface ICurrentBookFormModal {
   show: boolean;
   onClose: () => void;
   onSave: (book: ReadingBook) => void;
+
+  defaultBook?: ReadingBook;
 }
 
-const AddBookModal = ({ show, onClose, onSave }: IAddBookModal) => {
+const CurrentBookFormModal = ({
+  show,
+  onClose,
+  onSave,
+  defaultBook,
+}: ICurrentBookFormModal) => {
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<AddBookForm>();
+  } = useForm<CurrentBookForm>({
+    defaultValues: defaultBook
+      ? {
+          title: defaultBook.title,
+          author: defaultBook.author.join(", "),
+          pages: defaultBook.totalPages,
+          genre: defaultBook.genres.join(", "),
+          startedAt: defaultBook.startedAt,
+          currentPage: defaultBook.currentPage,
+        }
+      : undefined,
+  });
 
-  const onSubmit = (data: AddBookForm) => {
+  const onSubmit = (data: CurrentBookForm) => {
     const newBook: ReadingBook = {
       id: Date.now(),
       title: data.title,
-      author: [data.author],
+      author: data.author.split(",").map((author) => author.trim()),
       totalPages: data.pages,
-      genres: [`${data.genre}`],
+      genres: data.genre
+        ? data.genre.split(",").map((genre) => genre.trim())
+        : [],
       currentPage: data.currentPage || 0,
       startedAt: data.startedAt || new Date().toLocaleDateString("sv-SE"),
     };
@@ -35,11 +55,13 @@ const AddBookModal = ({ show, onClose, onSave }: IAddBookModal) => {
     onClose();
   };
 
+  const modalTitle = defaultBook ? "Edit book" : "Add your current book";
+
   return (
     <Modal
       show={show}
       closeCallback={onClose}
-      title="Add your current book"
+      title={modalTitle}
       children={
         <>
           <InputField
@@ -87,7 +109,7 @@ const AddBookModal = ({ show, onClose, onSave }: IAddBookModal) => {
       }
       footerArea={
         <>
-          <Button buttonType="danger" label="Cancel" onClick={onClose} />{" "}
+          <Button buttonType="danger" label="Cancel" onClick={onClose} />
           <Button
             type="submit"
             label="Add"
@@ -100,4 +122,4 @@ const AddBookModal = ({ show, onClose, onSave }: IAddBookModal) => {
   );
 };
 
-export default AddBookModal;
+export default CurrentBookFormModal;
