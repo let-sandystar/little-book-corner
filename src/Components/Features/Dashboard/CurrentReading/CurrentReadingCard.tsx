@@ -5,7 +5,7 @@ import { ReadingBook } from "@/types/Book.types";
 import style from "./CurrentReadingCard.module.css";
 
 interface ICurrentReadingCardProps {
-  readingBook?: ReadingBook;
+  readingBook?: ReadingBook | null;
   onAddBook: () => void;
   onLogProgress: () => void;
   onEdit: () => void;

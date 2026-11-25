@@ -8,6 +8,7 @@ interface ICurrentBookFormModal {
   show: boolean;
   onClose: () => void;
   onSave: (book: ReadingBook) => void;
+  onDelete: () => void;
 
   defaultBook?: ReadingBook;
 }
@@ -17,6 +18,7 @@ const CurrentBookFormModal = ({
   onClose,
   onSave,
   defaultBook,
+  onDelete,
 }: ICurrentBookFormModal) => {
   const {
     register,
@@ -56,6 +58,7 @@ const CurrentBookFormModal = ({
   };
 
   const modalTitle = defaultBook ? "Edit book" : "Add your current book";
+  const saveButtonTitle = defaultBook ? "Save" : "Add";
 
   return (
     <Modal
@@ -111,8 +114,16 @@ const CurrentBookFormModal = ({
         <>
           <Button buttonType="danger" label="Cancel" onClick={onClose} />
           <Button
+            buttonType="secondary"
+            label="Delete book"
+            onClick={() => {
+              onDelete();
+              reset();
+            }}
+          />
+          <Button
             type="submit"
-            label="Add"
+            label={saveButtonTitle}
             buttonType="success"
             onClick={handleSubmit(onSubmit)}
           />

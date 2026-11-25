@@ -8,9 +8,10 @@ import { ReadingBook } from "@/types/Book.types";
 import { useState } from "react";
 
 export default function Dashboard() {
-  const [readingBook, setReadingBook] = useLocalStorage<
-    ReadingBook | undefined
-  >("currentBook", undefined);
+  const [readingBook, setReadingBook] = useLocalStorage<ReadingBook | null>(
+    "currentBook",
+    null,
+  );
 
   type ModalType = "addBook" | "logProgress" | "editBook" | null;
   const [activeModal, setActiveModal] = useState<ModalType>(null);
@@ -29,6 +30,7 @@ export default function Dashboard() {
         show={activeModal === "addBook"}
         onClose={() => setActiveModal(null)}
         onSave={setReadingBook}
+        onDelete={() => setReadingBook(null)}
       />
 
       {readingBook && (
@@ -38,6 +40,7 @@ export default function Dashboard() {
             onClose={() => setActiveModal(null)}
             onSave={setReadingBook}
             defaultBook={readingBook}
+            onDelete={() => setReadingBook(null)}
           />
 
           <LogProgressModal
