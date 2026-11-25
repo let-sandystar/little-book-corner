@@ -7,11 +7,13 @@ import style from "./CurrentReadingCard.module.css";
 interface ICurrentReadingCardProps {
   readingBook?: ReadingBook;
   onAddBook: () => void;
+  onLogProgress: () => void;
 }
 
 const CurrentReadingCard = ({
   readingBook,
   onAddBook,
+  onLogProgress,
 }: ICurrentReadingCardProps) => {
   if (!readingBook) {
     return (
@@ -69,6 +71,14 @@ const CurrentReadingCard = ({
               />
             }
           />
+          <div className="button-group">
+            <Button
+              label="Log progress"
+              type="button"
+              onClick={onLogProgress}
+            />
+            <Button label="Edit book" type="button" buttonType="secondary" />
+          </div>
         </>
       }
     />
