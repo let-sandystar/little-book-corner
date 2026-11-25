@@ -113,14 +113,16 @@ const CurrentBookFormModal = ({
       footerArea={
         <>
           <Button buttonType="danger" label="Cancel" onClick={onClose} />
-          <Button
-            buttonType="secondary"
-            label="Delete book"
-            onClick={() => {
-              onDelete();
-              reset();
-            }}
-          />
+          {defaultBook && (
+            <Button
+              buttonType="secondary"
+              label="Delete book"
+              onClick={() => {
+                onDelete();
+                reset();
+              }}
+            />
+          )}
           <Button
             type="submit"
             label={saveButtonTitle}
