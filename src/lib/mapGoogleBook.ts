@@ -1,6 +1,23 @@
 import { Book } from "@/types/Book.types";
 
-export const mapGoogleBook = (googleBook: any): Book => {
+interface IGoogleBook {
+  id: string;
+
+  volumeInfo: {
+    title?: string;
+    author?: string[];
+    publisher?: string;
+    publishedDate?: string;
+    pageCount?: number;
+    categories?: string[];
+
+    imageLinks?: {
+      thumbnail?: string;
+    };
+  };
+}
+
+export const mapGoogleBook = (googleBook: IGoogleBook): Book => {
   const volumeInfo = googleBook.volumeInfo;
 
   return {
