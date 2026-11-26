@@ -40,7 +40,7 @@ const CurrentBookFormModal = ({
 
   const onSubmit = (data: CurrentBookForm) => {
     const newBook: ReadingBook = {
-      id: Date.now(),
+      id: crypto.randomUUID(),
       title: data.title,
       author: data.author.split(",").map((author) => author.trim()),
       totalPages: data.pages,
