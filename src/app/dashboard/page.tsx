@@ -1,12 +1,13 @@
 "use client";
 
 import CurrentBookFormModal from "@/Components/Features/Dashboard/CurrentBookFormModal/CurrentBookFormModal";
-import LogProgressModal from "@/Components/Features/Dashboard/AddPagesModal/LogProgressModal";
+import LogProgressModal from "@/Components/Features/Dashboard/LogProgressModal/LogProgressModal";
 import CurrentReadingCard from "@/Components/Features/Dashboard/CurrentReading/CurrentReadingCard";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { ReadingBook } from "@/types/Book.types";
 import { useState } from "react";
 import ConfirmDeleteModal from "@/Components/Features/Dashboard/ConfirmDeleteModal/ConfirmDeleteModal";
+import SearchBookPanel from "@/Components/Features/Dashboard/SearchBookPanel/SearchBookPanel";
 
 export default function Dashboard() {
   const [readingBook, setReadingBook] = useLocalStorage<ReadingBook | null>(
@@ -33,6 +34,7 @@ export default function Dashboard() {
         onSave={setReadingBook}
         onDelete={() => setActiveModal("deleteBook")}
       />
+      <SearchBookPanel />
 
       {readingBook && (
         <>
