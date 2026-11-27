@@ -5,7 +5,7 @@ interface IGoogleBook {
 
   volumeInfo: {
     title?: string;
-    author?: string[];
+    authors?: string[];
     publisher?: string;
     publishedDate?: string;
     pageCount?: number;
@@ -23,7 +23,7 @@ export const mapGoogleBook = (googleBook: IGoogleBook): Book => {
   return {
     id: googleBook.id,
     title: volumeInfo.title ?? "Unknown title",
-    author: volumeInfo.author ?? [],
+    author: volumeInfo.authors ?? [],
     publisher: volumeInfo.publisher,
     releaseDate: volumeInfo.publishedDate,
     totalPages: volumeInfo.pageCount ?? 0,

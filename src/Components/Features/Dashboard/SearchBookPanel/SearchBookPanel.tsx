@@ -1,7 +1,9 @@
 "use client";
 
+import Card from "@/Components/Blocks/Card/Card";
 import Button from "@/Components/Elements/Button/Button";
 import InputField from "@/Components/Elements/InputField/InputField";
+import styles from "./SearchBookPanel.module.css";
 import { searchBooks } from "@/lib/GoogleAPI";
 import { Book } from "@/types/Book.types";
 import { useState } from "react";
@@ -34,7 +36,7 @@ const SearchBookPanel = () => {
 
   return (
     <>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)} className={styles.SearchForm}>
         <InputField
           label="Search book"
           aria-details="Search book title"
@@ -42,14 +44,28 @@ const SearchBookPanel = () => {
           type="text"
           {...register("searchQuery")}
         />
-        <Button label="search" type="submit" />
+        <Button size="xsmall" label="search" type="submit" ariaLabel="search" />
       </form>
       {error && <p>An error occured while searching</p>}
       {isLoading && <p>Loading..</p>}
 
-      {bookResult.map((book) => (
-        <div key={book.id}>{book.title}</div>
-      ))}
+      <div className={styles.ResultList}>
+        {bookResult.map((book) => (
+          <button key={book.id} className={styles.ResultButton}>
+            <img src={book.imgUrl} alt={book.title} className={styles.Img} />
+            <div className={styles.BookInfo}>
+              <h2 className={styles.Title}>{book.title}</h2>
+              <p>
+                {book.author.length > 0
+                  ? book.author.join(", ")
+                  : "Unknown author"}{" "}
+                {book.totalPages > 0 && `• ${book.totalPages} pages `}
+              </p>
+            </div>
+            <span className={styles.Chevron}>❯</span>
+          </button>
+        ))}
+      </div>
     </>
   );
 };
