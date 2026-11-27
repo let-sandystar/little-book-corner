@@ -7,6 +7,7 @@ export interface Book {
   totalPages: number;
   imgUrl?: string;
   genres: string[];
+  description?: string;
 }
 
 export interface ReadingBook extends Book {

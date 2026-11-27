@@ -10,6 +10,7 @@ interface IGoogleBook {
     publishedDate?: string;
     pageCount?: number;
     categories?: string[];
+    description?: string;
 
     imageLinks?: {
       thumbnail?: string;
@@ -29,5 +30,6 @@ export const mapGoogleBook = (googleBook: IGoogleBook): Book => {
     totalPages: volumeInfo.pageCount ?? 0,
     imgUrl: volumeInfo.imageLinks?.thumbnail,
     genres: volumeInfo.categories ?? [],
+    description: volumeInfo.description,
   };
 };
