@@ -8,12 +8,14 @@ import { searchBooks } from "@/lib/GoogleAPI";
 import { Book } from "@/types/Book.types";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import PreviewBook from "../PreviewBook/PreviewBook";
 
 const SearchBookPanel = () => {
   const { register, handleSubmit } = useForm<{ searchQuery: string }>();
   const [bookResult, setBookResult] = useState<Book[]>([]);
   const [error, setError] = useState<string | false>(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   console.log("result", bookResult);
 
   const onSubmit = async (data: { searchQuery: string }) => {
@@ -51,7 +53,11 @@ const SearchBookPanel = () => {
 
       <div className={styles.ResultList}>
         {bookResult.map((book) => (
-          <button key={book.id} className={styles.ResultButton}>
+          <button
+            key={book.id}
+            className={styles.ResultButton}
+            onClick={() => setSelectedBook(book)}
+          >
             <img src={book.imgUrl} alt={book.title} className={styles.Img} />
             <div className={styles.BookInfo}>
               <h2 className={styles.Title}>{book.title}</h2>
@@ -66,6 +72,8 @@ const SearchBookPanel = () => {
           </button>
         ))}
       </div>
+
+      {selectedBook && <PreviewBook selectedBook={selectedBook} />}
     </>
   );
 };
