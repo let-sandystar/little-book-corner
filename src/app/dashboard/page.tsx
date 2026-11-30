@@ -4,7 +4,7 @@ import CurrentBookFormModal from "@/Components/Features/Dashboard/CurrentBookFor
 import LogProgressModal from "@/Components/Features/Dashboard/LogProgressModal/LogProgressModal";
 import CurrentReadingCard from "@/Components/Features/Dashboard/CurrentReading/CurrentReadingCard";
 import useLocalStorage from "@/hooks/useLocalStorage";
-import { ReadingBook } from "@/types/Book.types";
+import { Book, ReadingBook } from "@/types/Book.types";
 import { useState } from "react";
 import ConfirmDeleteModal from "@/Components/Features/Dashboard/ConfirmDeleteModal/ConfirmDeleteModal";
 import SearchBookPanel from "@/Components/Features/Dashboard/SearchBookPanel/SearchBookPanel";
@@ -15,8 +15,16 @@ export default function Dashboard() {
     null,
   );
 
-  type ModalType = "addBook" | "logProgress" | "editBook" | "deleteBook" | null;
+  type ModalType =
+    | "addBook"
+    | "logProgress"
+    | "editBook"
+    | "startReading"
+    | "deleteBook"
+    | null;
   const [activeModal, setActiveModal] = useState<ModalType>(null);
+  const [bookToStartReading, setBookToStartReading] =
+    useState<ReadingBook | null>(null);
 
   return (
     <main>
@@ -32,9 +40,23 @@ export default function Dashboard() {
         show={activeModal === "addBook"}
         onClose={() => setActiveModal(null)}
         onSave={setReadingBook}
-        onDelete={() => setActiveModal("deleteBook")}
       />
-      <SearchBookPanel />
+      <CurrentBookFormModal
+        show={activeModal === "startReading"}
+        onClose={() => setActiveModal(null)}
+        onSave={setReadingBook}
+        defaultBook={bookToStartReading ?? undefined}
+      />
+      <SearchBookPanel
+        onStartReading={(book: Book) => {
+          setBookToStartReading({
+            ...book,
+            currentPage: 0,
+            startedAt: new Date().toLocaleDateString("sv-SE"),
+          });
+          setActiveModal("startReading");
+        }}
+      />
 
       {readingBook && (
         <>

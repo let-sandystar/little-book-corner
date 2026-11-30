@@ -5,9 +5,10 @@ import Button from "@/Components/Elements/Button/Button";
 
 interface IPreviewBookProps {
   selectedBook: Book;
+  onStartReading: (book: Book) => void;
 }
 
-const PreviewBook = ({ selectedBook }: IPreviewBookProps) => {
+const PreviewBook = ({ selectedBook, onStartReading }: IPreviewBookProps) => {
   return (
     <div>
       <img src={selectedBook.imgUrl} alt={`${selectedBook.title}-cover`} />
@@ -19,12 +20,16 @@ const PreviewBook = ({ selectedBook }: IPreviewBookProps) => {
             : "Unknown author"}{" "}
           {selectedBook.totalPages > 0 && `• ${selectedBook.totalPages} pages `}
         </p>
-        <Card children={selectedBook.description} />
+        <Card>{selectedBook.description}</Card>
         <hr />
         <p>Interesting?</p>
         <div>
           <Button label="Add TBR" buttonType="primary" />
-          <Button label="Start reading" buttonType="success" />
+          <Button
+            label="Start reading"
+            buttonType="success"
+            onClick={() => onStartReading(selectedBook)}
+          />
         </div>
       </div>
     </div>

@@ -1,6 +1,5 @@
 "use client";
 
-import Card from "@/Components/Blocks/Card/Card";
 import Button from "@/Components/Elements/Button/Button";
 import InputField from "@/Components/Elements/InputField/InputField";
 import styles from "./SearchBookPanel.module.css";
@@ -10,13 +9,16 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import PreviewBook from "../PreviewBook/PreviewBook";
 
-const SearchBookPanel = () => {
+interface ISearchBookPanelProps {
+  onStartReading: (book: Book) => void;
+}
+
+const SearchBookPanel = ({ onStartReading }: ISearchBookPanelProps) => {
   const { register, handleSubmit } = useForm<{ searchQuery: string }>();
   const [bookResult, setBookResult] = useState<Book[]>([]);
   const [error, setError] = useState<string | false>(false);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
-  console.log("result", bookResult);
 
   const onSubmit = async (data: { searchQuery: string }) => {
     setBookResult([]);
@@ -73,7 +75,12 @@ const SearchBookPanel = () => {
         ))}
       </div>
 
-      {selectedBook && <PreviewBook selectedBook={selectedBook} />}
+      {selectedBook && (
+        <PreviewBook
+          selectedBook={selectedBook}
+          onStartReading={onStartReading}
+        />
+      )}
     </>
   );
 };
