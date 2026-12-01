@@ -30,7 +30,7 @@ export interface CurrentBookForm {
   author: string;
   pages: number;
   genre?: string;
-  image?: string;
+  image?: string | FileList;
   startedAt?: string;
   currentPage?: number;
   totalPages?: number;

@@ -21,6 +21,7 @@ const getFormValues = (book: ReadingBook): CurrentBookForm => ({
   genre: book.genres.join(", "),
   startedAt: book.startedAt,
   currentPage: book.currentPage,
+  image: book.imgUrl,
 });
 
 const CurrentBookFormModal = ({
@@ -39,6 +40,15 @@ const CurrentBookFormModal = ({
     defaultValues: defaultBook ? getFormValues(defaultBook) : undefined,
   });
 
+  const fileToBase64 = (file: File) =>
+    new Promise<string>((resolve) => {
+      const reader = new FileReader();
+
+      reader.onload = () => resolve(reader.result as string);
+
+      reader.readAsDataURL(file);
+    });
+
   useEffect(() => {
     if (show) {
       if (defaultBook) {
@@ -49,11 +59,18 @@ const CurrentBookFormModal = ({
     }
   }, [defaultBook, reset, show]);
 
-  const onSubmit = (data: CurrentBookForm) => {
+  const onSubmit = async (data: CurrentBookForm) => {
+    let imageUrl = defaultBook?.imgUrl;
+
+    if (data.image instanceof FileList && data.image.length > 0) {
+      imageUrl = await fileToBase64(data.image[0]);
+    }
+
     const newBook: ReadingBook = {
       id: defaultBook?.id ?? crypto.randomUUID(),
       title: data.title,
       author: data.author.split(",").map((author) => author.trim()),
+      imgUrl: imageUrl,
       totalPages: data.pages,
       genres: data.genre
         ? data.genre.split(",").map((genre) => genre.trim())
@@ -64,6 +81,7 @@ const CurrentBookFormModal = ({
 
     onSave(newBook);
     console.log(data);
+    console.log("data image", data.image);
     reset();
     onClose();
   };
@@ -123,16 +141,15 @@ const CurrentBookFormModal = ({
         })}
       />
       <InputField type="text" label="Genre" {...register("genre")} />
-      <InputField
-        type="date"
-        label="Started at"
-        {...register("startedAt")}
-      />
+      <InputField type="date" label="Started at" {...register("startedAt")} />
       <InputField
         type="number"
         label="Current page"
         {...register("currentPage")}
       />
+      {defaultBook?.imgUrl && (
+        <img src={defaultBook.imgUrl} alt="Current cover" width={100} />
+      )}
       <InputField
         type="file"
         label="Image"
