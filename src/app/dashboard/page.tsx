@@ -7,7 +7,7 @@ import useLocalStorage from "@/hooks/useLocalStorage";
 import { Book, ReadingBook } from "@/types/Book.types";
 import { useState } from "react";
 import ConfirmDeleteModal from "@/Components/Features/Dashboard/ConfirmDeleteModal/ConfirmDeleteModal";
-import SearchBookPanel from "@/Components/Features/Dashboard/SearchBookPanel/SearchBookPanel";
+import AddCurrentBookModal from "@/Components/Features/Dashboard/AddCurrentBookModal/AddCurrentBookModal";
 
 export default function Dashboard() {
   const [readingBook, setReadingBook] = useLocalStorage<ReadingBook | null>(
@@ -37,17 +37,16 @@ export default function Dashboard() {
       />
 
       <CurrentBookFormModal
-        show={activeModal === "addBook"}
-        onClose={() => setActiveModal(null)}
-        onSave={setReadingBook}
-      />
-      <CurrentBookFormModal
         show={activeModal === "startReading"}
         onClose={() => setActiveModal(null)}
         onSave={setReadingBook}
         defaultBook={bookToStartReading ?? undefined}
       />
-      <SearchBookPanel
+
+      <AddCurrentBookModal
+        show={activeModal === "addBook"}
+        onClose={() => setActiveModal(null)}
+        onSave={setReadingBook}
         onStartReading={(book: Book) => {
           setBookToStartReading({
             ...book,
