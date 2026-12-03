@@ -4,12 +4,14 @@ import InputField from "@/Components/Elements/InputField/InputField";
 import { CurrentBookForm, ReadingBook } from "@/types/Book.types";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import styles from "./CurrentBookFormModal.module.css";
 
 interface ICurrentBookFormModal {
   show: boolean;
   onClose: () => void;
   onSave: (book: ReadingBook) => void;
   onDelete?: () => void;
+  embedded?: boolean;
 
   defaultBook?: ReadingBook;
 }
@@ -30,6 +32,7 @@ const CurrentBookFormModal = ({
   onSave,
   defaultBook,
   onDelete,
+  embedded = false,
 }: ICurrentBookFormModal) => {
   const {
     register,
@@ -80,8 +83,6 @@ const CurrentBookFormModal = ({
     };
 
     onSave(newBook);
-    console.log(data);
-    console.log("data image", data.image);
     reset();
     onClose();
   };
@@ -89,33 +90,8 @@ const CurrentBookFormModal = ({
   const modalTitle = defaultBook ? "Edit book" : "Add your current book";
   const saveButtonTitle = defaultBook ? "Save" : "Add";
 
-  return (
-    <Modal
-      show={show}
-      closeCallback={onClose}
-      title={modalTitle}
-      footerArea={
-        <>
-          <Button buttonType="danger" label="Cancel" onClick={onClose} />
-          {defaultBook && onDelete && (
-            <Button
-              buttonType="secondary"
-              label="Delete book"
-              onClick={() => {
-                onDelete();
-                reset();
-              }}
-            />
-          )}
-          <Button
-            type="submit"
-            label={saveButtonTitle}
-            buttonType="success"
-            onClick={handleSubmit(onSubmit)}
-          />
-        </>
-      }
-    >
+  const formFields = (
+    <>
       <InputField
         error={errors.title?.message}
         type="text"
@@ -156,6 +132,48 @@ const CurrentBookFormModal = ({
         accept="image/*"
         {...register("image")}
       />
+    </>
+  );
+
+  const actions = (
+    <>
+      <Button buttonType="danger" label="Cancel" onClick={onClose} />
+      {defaultBook && onDelete && (
+        <Button
+          buttonType="secondary"
+          label="Delete book"
+          onClick={() => {
+            onDelete();
+            reset();
+          }}
+        />
+      )}
+      <Button
+        type="submit"
+        label={saveButtonTitle}
+        buttonType="success"
+        onClick={handleSubmit(onSubmit)}
+      />
+    </>
+  );
+
+  if (embedded) {
+    return (
+      <>
+        {formFields}
+        <div className={styles.EmbeddedActions}>{actions}</div>
+      </>
+    );
+  }
+
+  return (
+    <Modal
+      show={show}
+      closeCallback={onClose}
+      title={modalTitle}
+      footerArea={actions}
+    >
+      {formFields}
     </Modal>
   );
 };
