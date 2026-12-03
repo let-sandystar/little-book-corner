@@ -1,55 +1,143 @@
 .ResultList {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.ResultItem {
+  overflow: hidden;
+  border: 1px solid var(--border-dark);
+  background-color: var(--color-bg-darker);
+  box-shadow: 0 var(--shadow-offset) 0 var(--border-dark);
 }
 
 .ResultButton {
-  all: unset;
-  display: flex;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 24px;
   align-items: center;
   gap: var(--spacing-md);
-  padding: 10px 20px 10px 10px;
-
+  min-height: 96px;
+  padding: 12px 16px;
   width: 100%;
-  box-sizing: border-box;
-
+  border: 0;
   cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: var(--color-text-primary);
   background-color: var(--color-bg-darker);
+  transition: background-color 120ms ease;
 
   &:hover {
-    border: var(--spacing-xs) solid var(--color-primary-lighter);
+    background-color: var(--color-bg);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-primary-lighter);
+    outline-offset: -3px;
   }
 }
 
 .BookInfo {
-  flex: 1;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+  align-self: center;
   color: var(--color-text-primary);
 }
 
+.Img,
+.NoCover {
+  display: block;
+  width: 56px;
+  height: 80px;
+}
+
 .Img {
-  width: auto;
-  height: 112px;
+  object-fit: cover;
+  background-color: var(--color-bg);
 }
 
-.SearchForm {
-  display: flex;
-  gap: 8px;
+.NoCover {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: 0.7rem;
+  text-align: center;
 }
 
-.SearchForm input {
-  flex: 1;
-}
-
-.Title {
+.Metadata {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--color-text-primary);
-  font-size: medium;
+  opacity: 0.8;
+  font-size: 0.875rem;
+}
+
+.PreviewPanel {
+  padding: var(--spacing-md);
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+.Title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .Chevron {
-  color: var(--color-primary-lighter);
+  width: 9px;
+  height: 9px;
+  justify-self: center;
+  color: var(--color-text-primary);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 150ms ease;
+}
+
+.ChevronExpanded {
+  transform: rotate(225deg);
+}
+
+.SearchForm {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: flex-end;
+}
+
+.SearchForm input {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .ResultButton {
+    grid-template-columns: 48px minmax(0, 1fr) 20px;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+  }
+
+  .Img,
+  .NoCover {
+    width: 48px;
+    height: 68px;
+  }
+
+  .PreviewPanel {
+    padding: var(--spacing-sm);
+  }
 }

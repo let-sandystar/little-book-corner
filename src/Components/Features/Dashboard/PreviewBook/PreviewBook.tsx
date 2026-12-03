@@ -10,27 +10,17 @@ interface IPreviewBookProps {
 
 const PreviewBook = ({ selectedBook, onStartReading }: IPreviewBookProps) => {
   return (
-    <div>
-      <img src={selectedBook.imgUrl} alt={`${selectedBook.title}-cover`} />
-      <div className={styles.BookInfo}>
-        <h2>{selectedBook.title}</h2>
-        <p>
-          {selectedBook.author.length > 0
-            ? selectedBook.author.join(", ")
-            : "Unknown author"}{" "}
-          {selectedBook.totalPages > 0 && `• ${selectedBook.totalPages} pages `}
-        </p>
-        <Card>{selectedBook.description}</Card>
-        <hr />
-        <p>Interesting?</p>
-        <div>
-          <Button label="Add TBR" buttonType="primary" />
-          <Button
-            label="Start reading"
-            buttonType="success"
-            onClick={() => onStartReading(selectedBook)}
-          />
-        </div>
+    <div className={styles.Preview}>
+      {selectedBook.description && (
+        <Card className={styles.Description}>{selectedBook.description}</Card>
+      )}
+      <div className={styles.Actions}>
+        <Button label="Add TBR" buttonType="primary" />
+        <Button
+          label="Start reading"
+          buttonType="success"
+          onClick={() => onStartReading(selectedBook)}
+        />
       </div>
     </div>
   );

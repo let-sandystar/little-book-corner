@@ -54,33 +54,55 @@ const SearchBookPanel = ({ onStartReading }: ISearchBookPanelProps) => {
       {isLoading && <p>Loading..</p>}
 
       <div className={styles.ResultList}>
-        {bookResult.map((book) => (
-          <button
-            key={book.id}
-            className={styles.ResultButton}
-            onClick={() => setSelectedBook(book)}
-          >
-            <img src={book.imgUrl} alt={book.title} className={styles.Img} />
-            <div className={styles.BookInfo}>
-              <h2 className={styles.Title}>{book.title}</h2>
-              <p>
-                {book.author.length > 0
-                  ? book.author.join(", ")
-                  : "Unknown author"}{" "}
-                {book.totalPages > 0 && `• ${book.totalPages} pages `}
-              </p>
-            </div>
-            <span className={styles.Chevron}>❯</span>
-          </button>
-        ))}
-      </div>
+        {bookResult.map((book) => {
+          const isExpanded = selectedBook?.id === book.id;
+          const previewId = `book-preview-${book.id}`;
 
-      {selectedBook && (
-        <PreviewBook
-          selectedBook={selectedBook}
-          onStartReading={onStartReading}
-        />
-      )}
+          return (
+            <div className={styles.ResultItem} key={book.id}>
+              <button
+                type="button"
+                className={styles.ResultButton}
+                aria-expanded={isExpanded}
+                aria-controls={isExpanded ? previewId : undefined}
+                onClick={() => setSelectedBook(isExpanded ? null : book)}
+              >
+                {book.imgUrl ? (
+                  <img
+                    src={book.imgUrl}
+                    alt=""
+                    className={styles.Img}
+                    loading="lazy"
+                  />
+                ) : (
+                  <span className={styles.NoCover}>No cover</span>
+                )}
+                <span className={styles.BookInfo}>
+                  <span className={styles.Title}>{book.title}</span>
+                  <span className={styles.Metadata}>
+                    {book.author.length > 0
+                      ? book.author.join(", ")
+                      : "Unknown author"}
+                    {book.totalPages > 0 && ` · ${book.totalPages} pages`}
+                  </span>
+                </span>
+                <span
+                  className={`${styles.Chevron} ${isExpanded ? styles.ChevronExpanded : ""}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {isExpanded && (
+                <div id={previewId} className={styles.PreviewPanel}>
+                  <PreviewBook
+                    selectedBook={book}
+                    onStartReading={onStartReading}
+                  />
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </>
   );
 };
