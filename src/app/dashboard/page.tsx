@@ -38,6 +38,16 @@ export default function Dashboard() {
     setTbrBooks([...tbrBooks, newTBRBook]);
   };
 
+  const startReadingFromTBR = (book: TBRBook) => {
+    setBookToStartReading({
+      ...book,
+      currentPage: 0,
+      startedAt: new Date().toLocaleDateString("sv-SE"),
+    });
+
+    setActiveModal("startReading");
+  };
+
   return (
     <main>
       <h1>Dashboard</h1>
@@ -48,12 +58,15 @@ export default function Dashboard() {
         onEdit={() => setActiveModal("editBook")}
       />
 
-      <ToBeReadShelf TBRBooks={tbrBooks} />
+      <ToBeReadShelf TBRBooks={tbrBooks} onStartReading={startReadingFromTBR} />
 
       <CurrentBookFormModal
         show={activeModal === "startReading"}
         onClose={() => setActiveModal(null)}
-        onSave={setReadingBook}
+        onSave={(book) => {
+          setReadingBook(book);
+          setTbrBooks(tbrBooks.filter((tbrBook) => tbrBook.id !== book.id));
+        }}
         defaultBook={bookToStartReading ?? undefined}
       />
 

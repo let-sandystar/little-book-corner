@@ -5,9 +5,10 @@ import styles from "./TBRCard.module.css";
 
 interface ITBRCardProps {
   Book: TBRBook;
+  onStartReading: (book: TBRBook) => void;
 }
 
-const TBRCard = ({ Book }: ITBRCardProps) => {
+const TBRCard = ({ Book, onStartReading }: ITBRCardProps) => {
   return (
     <Card className={styles.TBRCard}>
       <div className={styles.Top}>
@@ -36,6 +37,7 @@ const TBRCard = ({ Book }: ITBRCardProps) => {
           buttonType="primary"
           type="button"
           size="xsmall"
+          onClick={() => onStartReading(Book)}
         />
       </div>
     </Card>

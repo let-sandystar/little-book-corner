@@ -5,13 +5,18 @@ import AddTBRBook from "./AddTBRBook/AddTBRBook";
 
 interface IToBeReadShelfProps {
   TBRBooks: TBRBook[];
+  onStartReading: (book: TBRBook) => void;
 }
 
-const ToBeReadShelf = ({ TBRBooks }: IToBeReadShelfProps) => {
+const ToBeReadShelf = ({ TBRBooks, onStartReading }: IToBeReadShelfProps) => {
   return (
     <section className={styles.Shelf}>
       {TBRBooks.map((book) => (
-        <TBRCard key={book.id} Book={book} />
+        <TBRCard
+          key={book.id}
+          Book={book}
+          onStartReading={() => onStartReading(book)}
+        />
       ))}
       <AddTBRBook />
     </section>
