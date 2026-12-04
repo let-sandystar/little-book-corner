@@ -1,5 +1,6 @@
-import Card from "@/Components/Blocks/Card/Card";
 import { TBRBook } from "@/types/Book.types";
+import TBRCard from "./TBRCard/TBRCard";
+import styles from "./ToBeReadShelf.module.css";
 
 interface IToBeReadShelfProps {
   TBRBooks: TBRBook[];
@@ -7,13 +8,11 @@ interface IToBeReadShelfProps {
 
 const ToBeReadShelf = ({ TBRBooks }: IToBeReadShelfProps) => {
   return (
-    <Card>
-      <ul>
-        {TBRBooks.map((book) => (
-          <li key={book.id}>{book.title}</li>
-        ))}
-      </ul>
-    </Card>
+    <section className={styles.Shelf}>
+      {TBRBooks.map((book) => (
+        <TBRCard key={book.id} Book={book} />
+      ))}
+    </section>
   );
 };
 

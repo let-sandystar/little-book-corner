@@ -74,12 +74,17 @@ const SearchBookPanel = ({
                 {book.imgUrl ? (
                   <img
                     src={book.imgUrl}
-                    alt=""
+                    alt={book.title}
                     className={styles.Img}
                     loading="lazy"
                   />
                 ) : (
-                  <span className={styles.NoCover}>No cover</span>
+                  <span
+                    className={styles.NoCover}
+                    aria-label="missing book cover"
+                  >
+                    No cover
+                  </span>
                 )}
                 <span className={styles.BookInfo}>
                   <span className={styles.Title}>{book.title}</span>
@@ -101,7 +106,10 @@ const SearchBookPanel = ({
                     selectedBook={book}
                     onStartReading={onStartReading}
                     onAddToTBR={(book) =>
-                      onAddTBR({ ...book, addedAt: new Date().toISOString() })
+                      onAddTBR({
+                        ...book,
+                        addedAt: new Date().toLocaleDateString("sv-SE"),
+                      })
                     }
                   />
                 </div>

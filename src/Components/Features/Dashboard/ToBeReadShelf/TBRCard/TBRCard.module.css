@@ -1,0 +1,41 @@
+.TBRCard {
+  padding: 16px;
+  background-color: var(--color-bg);
+}
+
+.Content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.Info {
+  flex: 1;
+}
+
+.Actions {
+  display: flex;
+  align-items: flex-end;
+}
+
+.Img,
+.NoCover {
+  display: block;
+  width: 56px;
+  height: 80px;
+}
+
+.Img {
+  object-fit: cover;
+  background-color: var(--color-bg);
+}
+
+.NoCover {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: 0.7rem;
+  text-align: center;
+}
