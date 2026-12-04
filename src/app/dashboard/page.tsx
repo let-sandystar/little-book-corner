@@ -1,15 +1,14 @@
 "use client";
 
-import CurrentBookFormModal from "@/Components/Features/Dashboard/CurrentBookFormModal/CurrentBookFormModal";
+import BookFormModal from "@/Components/Features/Dashboard/BookFormModal/BookFormModal";
 import LogProgressModal from "@/Components/Features/Dashboard/LogProgressModal/LogProgressModal";
 import CurrentReadingCard from "@/Components/Features/Dashboard/CurrentReading/CurrentReadingCard";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { Book, ReadingBook, TBRBook } from "@/types/Book.types";
 import { useState } from "react";
 import ConfirmDeleteModal from "@/Components/Features/Dashboard/ConfirmDeleteModal/ConfirmDeleteModal";
-import AddCurrentBookModal from "@/Components/Features/Dashboard/AddCurrentBookModal/AddCurrentBookModal";
+import AddBookModal from "@/Components/Features/Dashboard/AddBookModal/AddBookModal";
 import ToBeReadShelf from "@/Components/Features/Dashboard/ToBeReadShelf/ToBeReadShelf";
-import Card from "@/Components/Blocks/Card/Card";
 
 export default function Dashboard() {
   const [readingBook, setReadingBook] = useLocalStorage<ReadingBook | null>(
@@ -19,6 +18,7 @@ export default function Dashboard() {
 
   type ModalType =
     | "addBook"
+    | "addTBR"
     | "logProgress"
     | "editBook"
     | "startReading"
@@ -31,7 +31,15 @@ export default function Dashboard() {
 
   const addToTBR = (book: Book) => {
     const newTBRBook: TBRBook = {
-      ...book,
+      id: book.id,
+      title: book.title,
+      author: book.author,
+      publisher: book.publisher,
+      releaseDate: book.releaseDate,
+      totalPages: book.totalPages,
+      imgUrl: book.imgUrl,
+      genres: book.genres,
+      description: book.description,
       addedAt: new Date().toLocaleDateString("sv-SE"),
     };
 
@@ -58,22 +66,34 @@ export default function Dashboard() {
         onEdit={() => setActiveModal("editBook")}
       />
 
-      <ToBeReadShelf TBRBooks={tbrBooks} onStartReading={startReadingFromTBR} />
+      <ToBeReadShelf
+        TBRBooks={tbrBooks}
+        onStartReading={startReadingFromTBR}
+        onAddBook={() => setActiveModal("addTBR")}
+      />
 
-      <CurrentBookFormModal
+      <BookFormModal
         show={activeModal === "startReading"}
         onClose={() => setActiveModal(null)}
         onSave={(book) => {
           setReadingBook(book);
           setTbrBooks(tbrBooks.filter((tbrBook) => tbrBook.id !== book.id));
         }}
+        mode="current"
         defaultBook={bookToStartReading ?? undefined}
       />
 
-      <AddCurrentBookModal
-        show={activeModal === "addBook"}
+      <AddBookModal
+        show={activeModal === "addBook" || activeModal === "addTBR"}
+        mode={activeModal === "addTBR" ? "tbr" : "current"}
         onClose={() => setActiveModal(null)}
-        onSave={setReadingBook}
+        onSave={(book) => {
+          if (activeModal === "addTBR") {
+            addToTBR(book);
+          } else {
+            setReadingBook(book);
+          }
+        }}
         onStartReading={(book: Book) => {
           setBookToStartReading({
             ...book,
@@ -82,15 +102,19 @@ export default function Dashboard() {
           });
           setActiveModal("startReading");
         }}
-        onAddTBR={addToTBR}
+        onAddTBR={(book) => {
+          addToTBR(book);
+          setActiveModal(null);
+        }}
       />
 
       {readingBook && (
         <>
-          <CurrentBookFormModal
+          <BookFormModal
             show={activeModal === "editBook"}
             onClose={() => setActiveModal(null)}
             onSave={setReadingBook}
+            mode="current"
             defaultBook={readingBook}
             onDelete={() => setActiveModal("deleteBook")}
           />

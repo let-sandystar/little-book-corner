@@ -6,9 +6,14 @@ import AddTBRBook from "./AddTBRBook/AddTBRBook";
 interface IToBeReadShelfProps {
   TBRBooks: TBRBook[];
   onStartReading: (book: TBRBook) => void;
+  onAddBook: () => void;
 }
 
-const ToBeReadShelf = ({ TBRBooks, onStartReading }: IToBeReadShelfProps) => {
+const ToBeReadShelf = ({
+  TBRBooks,
+  onStartReading,
+  onAddBook,
+}: IToBeReadShelfProps) => {
   return (
     <section className={styles.Shelf}>
       {TBRBooks.map((book) => (
@@ -18,7 +23,7 @@ const ToBeReadShelf = ({ TBRBooks, onStartReading }: IToBeReadShelfProps) => {
           onStartReading={() => onStartReading(book)}
         />
       ))}
-      <AddTBRBook />
+      <AddTBRBook onClick={onAddBook} />
     </section>
   );
 };
