@@ -1,21 +1,47 @@
 .TBRCard {
   padding: 16px;
   background-color: var(--color-bg);
+  width: 320px;
+  min-height: 180px;
+
+  display: grid;
+  grid-template-rows:
+    1fr
+    auto
+    auto;
 }
 
-.Content {
+.Top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
+  height: 96px;
 }
 
 .Info {
   flex: 1;
 }
 
+.Divider {
+  width: 100%;
+  margin: 16px 0;
+
+  border: none;
+  border-top: 1px solid var(--border-dark);
+}
+
 .Actions {
   display: flex;
-  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.Title {
+  overflow: hidden;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .Img,

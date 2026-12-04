@@ -10,7 +10,7 @@ interface ITBRCardProps {
 const TBRCard = ({ Book }: ITBRCardProps) => {
   return (
     <Card className={styles.TBRCard}>
-      <div className={styles.Content}>
+      <div className={styles.Top}>
         {Book.imgUrl ? (
           <img
             src={Book.imgUrl}
@@ -24,17 +24,19 @@ const TBRCard = ({ Book }: ITBRCardProps) => {
           </span>
         )}
         <div className={styles.Info}>
-          <h3>{Book.title}</h3>
+          <h3 className={styles.Title}>{Book.title}</h3>
           <p>{Book.author}</p>
         </div>
-        <div className={styles.Actions}>
-          <Button
-            label="Start reading"
-            buttonType="primary"
-            type="button"
-            size="xsmall"
-          />
-        </div>
+      </div>
+
+      <hr className={styles.Divider} />
+      <div className={styles.Actions}>
+        <Button
+          label="Start reading"
+          buttonType="primary"
+          type="button"
+          size="xsmall"
+        />
       </div>
     </Card>
   );
