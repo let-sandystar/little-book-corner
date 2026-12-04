@@ -1,32 +1,37 @@
 import Modal from "@/Components/Blocks/Modal/Modal";
-import CurrentBookFormModal from "@/Components/Features/Dashboard/CurrentBookFormModal/CurrentBookFormModal";
+import BookFormModal from "@/Components/Features/Dashboard/BookFormModal/BookFormModal";
 import SearchBookPanel from "@/Components/Features/Dashboard/SearchBookPanel/SearchBookPanel";
 import { Book, ReadingBook, TBRBook } from "@/types/Book.types";
 import { useState } from "react";
-import styles from "./AddCurrentBookModal.module.css";
+import styles from "./AddBookModal.module.css";
 
 type AddBookTab = "manual" | "search";
+type BookFormMode = "current" | "tbr";
 
-interface IAddCurrentBookModalProps {
+interface IAddBookModalProps {
   show: boolean;
   onClose: () => void;
+  mode: BookFormMode;
   onSave: (book: ReadingBook) => void;
   onStartReading: (book: Book) => void;
   onAddTBR: (book: TBRBook) => void;
 }
 
-const AddCurrentBookModal = ({
+const AddBookModal = ({
   show,
   onClose,
+  mode,
   onSave,
   onStartReading,
   onAddTBR,
-}: IAddCurrentBookModalProps) => {
+}: IAddBookModalProps) => {
   const [activeTab, setActiveTab] = useState<AddBookTab>("manual");
+  const title =
+    mode === "tbr" ? "Add a book to your TBR shelf" : "Add your current book";
 
   return (
-    <Modal show={show} closeCallback={onClose} title="Add your current book">
-      <div className={styles.Tabs} role="tablist" aria-label="Add current book">
+    <Modal show={show} closeCallback={onClose} title={title}>
+      <div className={styles.Tabs} role="tablist" aria-label="Add a book">
         <button
           id="manual-book-tab"
           className={`${styles.Tab} ${activeTab === "manual" ? styles.ActiveTab : ""}`}
@@ -57,10 +62,11 @@ const AddCurrentBookModal = ({
         aria-labelledby="manual-book-tab"
         hidden={activeTab !== "manual"}
       >
-        <CurrentBookFormModal
+        <BookFormModal
           show={show && activeTab === "manual"}
           onClose={onClose}
           onSave={onSave}
+          mode={mode}
           embedded
         />
       </div>
@@ -76,4 +82,4 @@ const AddCurrentBookModal = ({
   );
 };
 
-export default AddCurrentBookModal;
+export default AddBookModal;

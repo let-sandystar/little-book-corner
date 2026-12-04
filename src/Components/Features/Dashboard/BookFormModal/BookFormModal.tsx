@@ -4,15 +4,17 @@ import InputField from "@/Components/Elements/InputField/InputField";
 import { CurrentBookForm, ReadingBook } from "@/types/Book.types";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import styles from "./CurrentBookFormModal.module.css";
+import styles from "./BookFormModal.module.css";
 
-interface ICurrentBookFormModal {
+type BookFormMode = "current" | "tbr";
+
+interface IBookFormModalProps {
   show: boolean;
   onClose: () => void;
   onSave: (book: ReadingBook) => void;
   onDelete?: () => void;
   embedded?: boolean;
-
+  mode?: BookFormMode;
   defaultBook?: ReadingBook;
 }
 
@@ -26,14 +28,15 @@ const getFormValues = (book: ReadingBook): CurrentBookForm => ({
   image: book.imgUrl,
 });
 
-const CurrentBookFormModal = ({
+const BookFormModal = ({
   show,
   onClose,
   onSave,
   defaultBook,
   onDelete,
   embedded = false,
-}: ICurrentBookFormModal) => {
+  mode = "current",
+}: IBookFormModalProps) => {
   const {
     register,
     handleSubmit,
@@ -87,7 +90,12 @@ const CurrentBookFormModal = ({
     onClose();
   };
 
-  const modalTitle = defaultBook ? "Edit book" : "Add your current book";
+  const modalTitle =
+    mode === "tbr"
+      ? "Add a book to your TBR shelf"
+      : defaultBook
+        ? "Edit book"
+        : "Add your current book";
   const saveButtonTitle = defaultBook ? "Save" : "Add";
 
   const formFields = (
@@ -117,12 +125,16 @@ const CurrentBookFormModal = ({
         })}
       />
       <InputField type="text" label="Genre" {...register("genre")} />
-      <InputField type="date" label="Started at" {...register("startedAt")} />
-      <InputField
-        type="number"
-        label="Current page"
-        {...register("currentPage")}
-      />
+      {mode === "current" && (
+        <>
+          <InputField type="date" label="Started at" {...register("startedAt")} />
+          <InputField
+            type="number"
+            label="Current page"
+            {...register("currentPage")}
+          />
+        </>
+      )}
       {defaultBook?.imgUrl && (
         <img src={defaultBook.imgUrl} alt="Current cover" width={100} />
       )}
@@ -178,4 +190,4 @@ const CurrentBookFormModal = ({
   );
 };
 
-export default CurrentBookFormModal;
+export default BookFormModal;
