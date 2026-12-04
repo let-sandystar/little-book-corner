@@ -27,6 +27,7 @@ const TBRCard = ({ Book, onStartReading }: ITBRCardProps) => {
         <div className={styles.Info}>
           <h3 className={styles.Title}>{Book.title}</h3>
           <p>{Book.author}</p>
+          <p>added: {Book.addedAt}</p>
         </div>
       </div>
 
