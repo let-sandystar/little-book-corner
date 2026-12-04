@@ -6,16 +6,25 @@ import Button from "@/Components/Elements/Button/Button";
 interface IPreviewBookProps {
   selectedBook: Book;
   onStartReading: (book: Book) => void;
+  onAddToTBR: (book: Book) => void;
 }
 
-const PreviewBook = ({ selectedBook, onStartReading }: IPreviewBookProps) => {
+const PreviewBook = ({
+  selectedBook,
+  onStartReading,
+  onAddToTBR,
+}: IPreviewBookProps) => {
   return (
     <div className={styles.Preview}>
       {selectedBook.description && (
         <Card className={styles.Description}>{selectedBook.description}</Card>
       )}
       <div className={styles.Actions}>
-        <Button label="Add TBR" buttonType="primary" />
+        <Button
+          label="Add TBR"
+          buttonType="primary"
+          onClick={() => onAddToTBR(selectedBook)}
+        />
         <Button
           label="Start reading"
           buttonType="success"

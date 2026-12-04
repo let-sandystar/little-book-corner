@@ -1,7 +1,7 @@
 import Modal from "@/Components/Blocks/Modal/Modal";
 import CurrentBookFormModal from "@/Components/Features/Dashboard/CurrentBookFormModal/CurrentBookFormModal";
 import SearchBookPanel from "@/Components/Features/Dashboard/SearchBookPanel/SearchBookPanel";
-import { Book, ReadingBook } from "@/types/Book.types";
+import { Book, ReadingBook, TBRBook } from "@/types/Book.types";
 import { useState } from "react";
 import styles from "./AddCurrentBookModal.module.css";
 
@@ -12,6 +12,7 @@ interface IAddCurrentBookModalProps {
   onClose: () => void;
   onSave: (book: ReadingBook) => void;
   onStartReading: (book: Book) => void;
+  onAddTBR: (book: TBRBook) => void;
 }
 
 const AddCurrentBookModal = ({
@@ -19,15 +20,12 @@ const AddCurrentBookModal = ({
   onClose,
   onSave,
   onStartReading,
+  onAddTBR,
 }: IAddCurrentBookModalProps) => {
   const [activeTab, setActiveTab] = useState<AddBookTab>("manual");
 
   return (
-    <Modal
-      show={show}
-      closeCallback={onClose}
-      title="Add your current book"
-    >
+    <Modal show={show} closeCallback={onClose} title="Add your current book">
       <div className={styles.Tabs} role="tablist" aria-label="Add current book">
         <button
           id="manual-book-tab"
@@ -72,7 +70,7 @@ const AddCurrentBookModal = ({
         aria-labelledby="search-book-tab"
         hidden={activeTab !== "search"}
       >
-        <SearchBookPanel onStartReading={onStartReading} />
+        <SearchBookPanel onAddTBR={onAddTBR} onStartReading={onStartReading} />
       </div>
     </Modal>
   );

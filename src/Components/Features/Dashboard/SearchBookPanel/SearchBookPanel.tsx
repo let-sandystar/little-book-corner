@@ -4,16 +4,20 @@ import Button from "@/Components/Elements/Button/Button";
 import InputField from "@/Components/Elements/InputField/InputField";
 import styles from "./SearchBookPanel.module.css";
 import { searchBooks } from "@/lib/GoogleAPI";
-import { Book } from "@/types/Book.types";
+import { Book, TBRBook } from "@/types/Book.types";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import PreviewBook from "../PreviewBook/PreviewBook";
 
 interface ISearchBookPanelProps {
   onStartReading: (book: Book) => void;
+  onAddTBR: (book: TBRBook) => void;
 }
 
-const SearchBookPanel = ({ onStartReading }: ISearchBookPanelProps) => {
+const SearchBookPanel = ({
+  onStartReading,
+  onAddTBR,
+}: ISearchBookPanelProps) => {
   const { register, handleSubmit } = useForm<{ searchQuery: string }>();
   const [bookResult, setBookResult] = useState<Book[]>([]);
   const [error, setError] = useState<string | false>(false);
@@ -96,6 +100,9 @@ const SearchBookPanel = ({ onStartReading }: ISearchBookPanelProps) => {
                   <PreviewBook
                     selectedBook={book}
                     onStartReading={onStartReading}
+                    onAddToTBR={(book) =>
+                      onAddTBR({ ...book, addedAt: new Date().toISOString() })
+                    }
                   />
                 </div>
               )}
