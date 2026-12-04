@@ -15,7 +15,7 @@ const TBRCard = ({ Book, onStartReading }: ITBRCardProps) => {
         {Book.imgUrl ? (
           <img
             src={Book.imgUrl}
-            alt={Book.title}
+            alt={`cover of ${Book.title}`}
             className={styles.Img}
             loading="lazy"
           />

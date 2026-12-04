@@ -74,7 +74,7 @@ const SearchBookPanel = ({
                 {book.imgUrl ? (
                   <img
                     src={book.imgUrl}
-                    alt={book.title}
+                    alt={`cover of ${book.title}`}
                     className={styles.Img}
                     loading="lazy"
                   />
