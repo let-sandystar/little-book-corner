@@ -4,10 +4,12 @@ import CurrentBookFormModal from "@/Components/Features/Dashboard/CurrentBookFor
 import LogProgressModal from "@/Components/Features/Dashboard/LogProgressModal/LogProgressModal";
 import CurrentReadingCard from "@/Components/Features/Dashboard/CurrentReading/CurrentReadingCard";
 import useLocalStorage from "@/hooks/useLocalStorage";
-import { Book, ReadingBook } from "@/types/Book.types";
+import { Book, ReadingBook, TBRBook } from "@/types/Book.types";
 import { useState } from "react";
 import ConfirmDeleteModal from "@/Components/Features/Dashboard/ConfirmDeleteModal/ConfirmDeleteModal";
 import AddCurrentBookModal from "@/Components/Features/Dashboard/AddCurrentBookModal/AddCurrentBookModal";
+import ToBeReadShelf from "@/Components/Features/Dashboard/ToBeReadShelf/ToBeReadShelf";
+import Card from "@/Components/Blocks/Card/Card";
 
 export default function Dashboard() {
   const [readingBook, setReadingBook] = useLocalStorage<ReadingBook | null>(
@@ -25,6 +27,16 @@ export default function Dashboard() {
   const [activeModal, setActiveModal] = useState<ModalType>(null);
   const [bookToStartReading, setBookToStartReading] =
     useState<ReadingBook | null>(null);
+  const [tbrBooks, setTbrBooks] = useLocalStorage<TBRBook[]>("tbrBooks", []);
+
+  const addToTBR = (book: Book) => {
+    const newTBRBook: TBRBook = {
+      ...book,
+      addedAt: new Date().toLocaleDateString("sv-SE"),
+    };
+
+    setTbrBooks([...tbrBooks, newTBRBook]);
+  };
 
   return (
     <main>
@@ -35,6 +47,8 @@ export default function Dashboard() {
         onLogProgress={() => setActiveModal("logProgress")}
         onEdit={() => setActiveModal("editBook")}
       />
+
+      <ToBeReadShelf TBRBooks={tbrBooks} />
 
       <CurrentBookFormModal
         show={activeModal === "startReading"}
@@ -55,6 +69,7 @@ export default function Dashboard() {
           });
           setActiveModal("startReading");
         }}
+        onAddTBR={addToTBR}
       />
 
       {readingBook && (
