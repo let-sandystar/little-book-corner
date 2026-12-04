@@ -1,0 +1,32 @@
+.Button {
+  width: 320px;
+  min-height: 180px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  background: transparent;
+  color: var(--color-text-primary);
+  padding: var(--spacing-md);
+
+  border: 2px dashed var(--color-bg);
+
+  cursor: pointer;
+}
+
+.Icon {
+  width: 56px;
+  height: 56px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  border: 2px solid var(--color-primary);
+
+  font-size: 2rem;
+}
