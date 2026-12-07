@@ -1,3 +1,7 @@
+.Finished {
+  border: var(--border-width) solid var(--color-secondary-dark);
+}
+
 .Progress {
   background-color: var(--color-bg);
 }
@@ -6,4 +10,8 @@
   width: clamp(120px, 20vw, 180px);
   border: 8px solid #1a1829;
   box-shadow: 0 var(--border-width) 0 var(--border-dark);
+}
+
+.InfoText {
+  color: var(--color-text-primary-soft);
 }

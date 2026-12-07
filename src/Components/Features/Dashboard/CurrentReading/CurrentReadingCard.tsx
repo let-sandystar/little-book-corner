@@ -1,8 +1,8 @@
 import Card from "@/Components/Blocks/Card/Card";
 import Button from "@/Components/Elements/Button/Button";
 import Progressbar from "@/Components/Elements/Progressbar/Progressbar";
-import { ReadingBook } from "@/types/Book.types";
-import style from "./CurrentReadingCard.module.css";
+import { FinishedBook, ReadingBook } from "@/types/Book.types";
+import styles from "./CurrentReadingCard.module.css";
 
 interface ICurrentReadingCardProps {
   readingBook?: ReadingBook | null;
@@ -42,8 +42,11 @@ const CurrentReadingCard = ({
     (readingBook.currentPage / readingBook.totalPages) * 100,
   );
 
+  const isFinished = progress >= 100;
+
   return (
     <Card
+      className={isFinished ? `${styles.Finished}` : ""}
       children={
         <>
           {readingBook.genres.map((genre) => (
@@ -54,39 +57,60 @@ const CurrentReadingCard = ({
             <img
               src={readingBook.imgUrl}
               alt={`Cover of ${readingBook.title}`}
-              className={style.Img}
+              className={styles.Img}
             />
           ) : (
             <div>📚</div>
           )}
           {/* replace with placeholder image*/}
           <h2>{readingBook.title}</h2>
-          <p>
-            by {readingBook.author} • started reading: {readingBook.startedAt}
-          </p>
+          {isFinished ? (
+            <p className={styles.InfoText}>
+              congratulations, you have earned yourself ... points to shop for!
+            </p>
+          ) : (
+            <p className={styles.InfoText}>
+              by {readingBook.author} • started reading: {readingBook.startedAt}
+            </p>
+          )}
           <Card
-            className={style.Progress}
+            className={styles.Progress}
             children={
               <>
-                {progress < 100 ? (
-                  <Progressbar
-                    barFillType="primary"
-                    progress={progress}
-                    statusLabel={`You have read: ${readingBook.currentPage} / ${readingBook.totalPages} pages`}
-                    statusText={`(${progress}%)`}
-                  />
-                ) : (
+                {isFinished ? (
                   <Progressbar
                     barFillType="success"
                     progress={progress}
                     statusLabel={`You've finished the book!`}
                     statusText={`(${progress}%)`}
                   />
+                ) : (
+                  <Progressbar
+                    barFillType="primary"
+                    progress={progress}
+                    statusLabel={`You have read: ${readingBook.currentPage} / ${readingBook.totalPages} pages`}
+                    statusText={`(${progress}%)`}
+                  />
                 )}
               </>
             }
           />
-          {progress < 100 ? (
+          {isFinished ? (
+            <div className="button-group">
+              <Button
+                label="Move to finished books"
+                type="button"
+                buttonType="success"
+                onClick={onFinishedBook}
+              />
+              <Button
+                label="Edit book"
+                type="button"
+                buttonType="secondary"
+                onClick={onEdit}
+              />
+            </div>
+          ) : (
             <div className="button-group">
               <Button
                 label="Log progress"
@@ -99,16 +123,6 @@ const CurrentReadingCard = ({
                 buttonType="secondary"
                 onClick={onEdit}
               />
-            </div>
-          ) : (
-            <div className="button-group">
-              <Button
-                label="Move to finished books"
-                type="button"
-                buttonType="success"
-                onClick={onFinishedBook}
-              />
-              <Button label="Edit book" type="button" buttonType="secondary" />
             </div>
           )}
         </>
