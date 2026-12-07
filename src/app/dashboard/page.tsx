@@ -8,9 +8,8 @@ import { Book, FinishedBook, ReadingBook, TBRBook } from "@/types/Book.types";
 import { useState } from "react";
 import ConfirmDeleteModal from "@/Components/Features/Dashboard/ConfirmDeleteModal/ConfirmDeleteModal";
 import AddBookModal from "@/Components/Features/Dashboard/AddBookModal/AddBookModal";
-import ToBeReadShelf from "@/Components/Features/Dashboard/Bookshelf/ToBeReadShelf/ToBeReadShelf";
-import FinishedBookshelf from "@/Components/Features/Dashboard/Bookshelf/FinishedBookshelf/FinishedBookshelf";
 import Bookshelf from "@/Components/Features/Dashboard/Bookshelf/Bookshelf";
+import { bookExists } from "@/utils/duplicatesHelper";
 
 export default function Dashboard() {
   const [readingBook, setReadingBook] = useLocalStorage<ReadingBook | null>(
@@ -36,6 +35,10 @@ export default function Dashboard() {
   );
 
   const addToTBR = (book: Book) => {
+    if (bookExists(book.id, tbrBooks)) {
+      return;
+    }
+
     const newTBRBook: TBRBook = {
       id: book.id,
       title: book.title,
@@ -73,6 +76,9 @@ export default function Dashboard() {
       points: 100,
     };
 
+    if (bookExists(finishedBook.id, finishedBooks)) {
+      return;
+    }
     setFinishedBooks([...finishedBooks, finishedBook]);
 
     setReadingBook(null);
