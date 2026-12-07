@@ -17,7 +17,7 @@
   border: 0;
   border-bottom: 3px solid transparent;
   background: transparent;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   cursor: pointer;
   font: inherit;
 }
