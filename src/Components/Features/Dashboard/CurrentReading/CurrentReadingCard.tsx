@@ -9,6 +9,7 @@ interface ICurrentReadingCardProps {
   onAddBook: () => void;
   onLogProgress: () => void;
   onEdit: () => void;
+  onFinishedBook?: () => void;
 }
 
 const CurrentReadingCard = ({
@@ -16,6 +17,7 @@ const CurrentReadingCard = ({
   onAddBook,
   onLogProgress,
   onEdit,
+  onFinishedBook,
 }: ICurrentReadingCardProps) => {
   if (!readingBook) {
     return (
@@ -65,27 +67,50 @@ const CurrentReadingCard = ({
           <Card
             className={style.Progress}
             children={
-              <Progressbar
-                barFillType="primary"
-                progress={progress}
-                statusLabel={`You have read: ${readingBook.currentPage} / ${readingBook.totalPages} pages`}
-                statusText={`(${progress}%)`}
-              />
+              <>
+                {progress < 100 ? (
+                  <Progressbar
+                    barFillType="primary"
+                    progress={progress}
+                    statusLabel={`You have read: ${readingBook.currentPage} / ${readingBook.totalPages} pages`}
+                    statusText={`(${progress}%)`}
+                  />
+                ) : (
+                  <Progressbar
+                    barFillType="success"
+                    progress={progress}
+                    statusLabel={`You've finished the book!`}
+                    statusText={`(${progress}%)`}
+                  />
+                )}
+              </>
             }
           />
-          <div className="button-group">
-            <Button
-              label="Log progress"
-              type="button"
-              onClick={onLogProgress}
-            />
-            <Button
-              label="Edit book"
-              type="button"
-              buttonType="secondary"
-              onClick={onEdit}
-            />
-          </div>
+          {progress < 100 ? (
+            <div className="button-group">
+              <Button
+                label="Log progress"
+                type="button"
+                onClick={onLogProgress}
+              />
+              <Button
+                label="Edit book"
+                type="button"
+                buttonType="secondary"
+                onClick={onEdit}
+              />
+            </div>
+          ) : (
+            <div className="button-group">
+              <Button
+                label="Move to finished books"
+                type="button"
+                buttonType="success"
+                onClick={onFinishedBook}
+              />
+              <Button label="Edit book" type="button" buttonType="secondary" />
+            </div>
+          )}
         </>
       }
     />
