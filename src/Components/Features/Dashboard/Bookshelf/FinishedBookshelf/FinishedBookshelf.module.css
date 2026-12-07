@@ -1,0 +1,7 @@
+.Shelf {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  background-color: var(--color-bg-darker);
+  padding: var(--spacing-md);
+}

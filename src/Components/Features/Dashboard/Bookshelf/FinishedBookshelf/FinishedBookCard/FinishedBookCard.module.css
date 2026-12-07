@@ -1,0 +1,58 @@
+.FinishedBookCard {
+  padding: 16px;
+  background-color: var(--color-bg);
+  width: 320px;
+  min-height: 180px;
+
+  display: grid;
+  grid-template-rows:
+    1fr
+    auto
+    auto;
+}
+
+.Content {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  height: 96px;
+}
+
+.Info {
+  flex: 1;
+}
+
+.Info p {
+  color: #c9ccd6;
+}
+
+.Title {
+  overflow: hidden;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.Img,
+.NoCover {
+  display: block;
+  width: 56px;
+  height: 80px;
+}
+
+.Img {
+  object-fit: cover;
+  background-color: var(--color-bg);
+}
+
+.NoCover {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: 0.7rem;
+  text-align: center;
+}

@@ -1,5 +1,6 @@
 import { FinishedBook } from "@/types/Book.types";
 import FinishedBookCard from "./FinishedBookCard/FinishedBookCard";
+import styles from "./FinishedBookshelf.module.css";
 
 interface IFinishedBookshelfProps {
   FinishedBooks: FinishedBook[];
@@ -7,7 +8,7 @@ interface IFinishedBookshelfProps {
 
 const FinishedBookshelf = ({ FinishedBooks }: IFinishedBookshelfProps) => {
   return (
-    <section>
+    <section className={styles.Shelf}>
       {FinishedBooks.map((book) => (
         <FinishedBookCard key={book.id} Book={book} />
       ))}
