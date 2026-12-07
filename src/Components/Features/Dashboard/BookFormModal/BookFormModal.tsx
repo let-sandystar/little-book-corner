@@ -40,6 +40,7 @@ const BookFormModal = ({
   const {
     register,
     handleSubmit,
+    watch,
     reset,
     formState: { errors },
   } = useForm<CurrentBookForm>({
@@ -98,6 +99,8 @@ const BookFormModal = ({
         : "Add your current book";
   const saveButtonTitle = defaultBook ? "Save" : "Add";
 
+  const totalPages = watch("pages");
+
   const formFields = (
     <>
       <InputField
@@ -127,11 +130,27 @@ const BookFormModal = ({
       <InputField type="text" label="Genre" {...register("genre")} />
       {mode === "current" && (
         <>
-          <InputField type="date" label="Started at" {...register("startedAt")} />
           <InputField
+            type="date"
+            label="Started at"
+            {...register("startedAt")}
+          />
+          <InputField
+            error={errors.currentPage?.message}
             type="number"
             label="Current page"
-            {...register("currentPage")}
+            {...register("currentPage", {
+              min: {
+                value: 0,
+                message: "Cannot be below 0",
+              },
+
+              validate: (value) =>
+                !value ||
+                !totalPages ||
+                value <= totalPages ||
+                `Cannot exceed total pages (${totalPages})`,
+            })}
           />
         </>
       )}
