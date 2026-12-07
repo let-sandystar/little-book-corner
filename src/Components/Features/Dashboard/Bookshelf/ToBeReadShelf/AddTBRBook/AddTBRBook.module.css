@@ -1,5 +1,6 @@
 .Button {
   width: 320px;
+  flex: 0 0 320px;
   min-height: 180px;
 
   display: flex;

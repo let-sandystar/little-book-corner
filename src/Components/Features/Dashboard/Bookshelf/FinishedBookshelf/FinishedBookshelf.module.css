@@ -2,6 +2,7 @@
   display: flex;
   gap: 16px;
   overflow-x: auto;
-  background-color: var(--color-bg-darker);
+  min-width: 0;
+  flex-wrap: nowrap;
   padding: var(--spacing-md);
 }

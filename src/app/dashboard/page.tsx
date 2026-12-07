@@ -10,6 +10,7 @@ import ConfirmDeleteModal from "@/Components/Features/Dashboard/ConfirmDeleteMod
 import AddBookModal from "@/Components/Features/Dashboard/AddBookModal/AddBookModal";
 import ToBeReadShelf from "@/Components/Features/Dashboard/Bookshelf/ToBeReadShelf/ToBeReadShelf";
 import FinishedBookshelf from "@/Components/Features/Dashboard/Bookshelf/FinishedBookshelf/FinishedBookshelf";
+import Bookshelf from "@/Components/Features/Dashboard/Bookshelf/Bookshelf";
 
 export default function Dashboard() {
   const [readingBook, setReadingBook] = useLocalStorage<ReadingBook | null>(
@@ -90,13 +91,12 @@ export default function Dashboard() {
         onFinishedBook={handleFinishedBook}
       />
 
-      <ToBeReadShelf
+      <Bookshelf
         TBRBooks={tbrBooks}
         onStartReading={startReadingFromTBR}
         onAddBook={() => setActiveModal("addTBR")}
+        FinishedBooks={finishedBooks}
       />
-
-      <FinishedBookshelf FinishedBooks={finishedBooks} />
 
       <BookFormModal
         show={activeModal === "startReading"}
