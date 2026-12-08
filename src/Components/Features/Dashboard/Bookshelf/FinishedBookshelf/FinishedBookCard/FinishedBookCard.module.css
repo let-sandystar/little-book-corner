@@ -27,7 +27,8 @@
   color: var(--color-text-primary-soft);
 }
 
-.Title {
+.Title,
+.Author {
   overflow: hidden;
 
   display: -webkit-box;

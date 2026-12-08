@@ -43,6 +43,7 @@ const CurrentReadingCard = ({
   );
 
   const isFinished = progress >= 100;
+  const authorText = readingBook.author.join(", ");
 
   return (
     <Card
@@ -70,7 +71,7 @@ const CurrentReadingCard = ({
             </p>
           ) : (
             <p className={styles.InfoText}>
-              by {readingBook.author} • started reading: {readingBook.startedAt}
+              by {authorText} • started reading: {readingBook.startedAt}
             </p>
           )}
           <Card

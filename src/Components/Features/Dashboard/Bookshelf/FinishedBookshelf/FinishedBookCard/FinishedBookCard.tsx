@@ -7,6 +7,8 @@ interface IFinishedBookCard {
 }
 
 const FinishedBookCard = ({ Book }: IFinishedBookCard) => {
+  const authorText = Book.author.join(", ");
+
   return (
     <Card className={styles.FinishedBookCard}>
       <div className={styles.Content}>
@@ -24,7 +26,7 @@ const FinishedBookCard = ({ Book }: IFinishedBookCard) => {
         )}
         <div className={styles.Info}>
           <h3 className={styles.Title}>{Book.title}</h3>
-          <p>{Book.author}</p>
+          <p className={styles.Author}>{authorText}</p>
           <p>Finished: {Book.finishedAt}</p>
           <p>Points: {Book.points}</p>
         </div>

@@ -40,7 +40,8 @@
   justify-content: flex-end;
 }
 
-.Title {
+.Title,
+.Author {
   overflow: hidden;
 
   display: -webkit-box;
