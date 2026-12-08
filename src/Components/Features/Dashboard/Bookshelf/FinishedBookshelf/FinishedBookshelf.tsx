@@ -7,6 +7,15 @@ interface IFinishedBookshelfProps {
 }
 
 const FinishedBookshelf = ({ FinishedBooks }: IFinishedBookshelfProps) => {
+  if (FinishedBooks.length === 0) {
+    return (
+      <section className={styles.Shelf}>
+        <p>
+          No finished books yet. Read something and unlock items in the shop!
+        </p>
+      </section>
+    );
+  }
   return (
     <section className={styles.Shelf}>
       {FinishedBooks.map((book) => (
