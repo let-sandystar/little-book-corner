@@ -36,6 +36,7 @@ export default function Dashboard() {
 
   const addToTBR = (book: Book) => {
     if (bookExists(book.id, tbrBooks)) {
+      alert("You already have this book in your TBR shelf");
       return;
     }
 
@@ -77,6 +78,7 @@ export default function Dashboard() {
     };
 
     if (bookExists(finishedBook.id, finishedBooks)) {
+      alert("You have already read this book and earned points for it");
       return;
     }
     setFinishedBooks([finishedBook, ...finishedBooks]);
