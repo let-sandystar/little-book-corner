@@ -12,6 +12,7 @@ interface IBookshelfProps {
   onStartReading: (book: TBRBook) => void;
   onAddBook: () => void;
   FinishedBooks: FinishedBook[];
+  onDelete?: () => void;
 }
 
 const Bookshelf = ({
@@ -19,6 +20,7 @@ const Bookshelf = ({
   onStartReading,
   onAddBook,
   FinishedBooks,
+  onDelete,
 }: IBookshelfProps) => {
   const [activeShelf, setActiveShelf] = useState<ShelfTab>("tbr");
 
@@ -55,6 +57,7 @@ const Bookshelf = ({
           TBRBooks={TBRBooks}
           onStartReading={onStartReading}
           onAddBook={onAddBook}
+          onDelete={onDelete}
         />
       ) : (
         <FinishedBookshelf FinishedBooks={FinishedBooks} />

@@ -38,6 +38,7 @@
 .Actions {
   display: flex;
   justify-content: flex-end;
+  gap: var(--spacing-md);
 }
 
 .Title,

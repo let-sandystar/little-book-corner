@@ -102,6 +102,7 @@ export default function Dashboard() {
         onStartReading={startReadingFromTBR}
         onAddBook={() => setActiveModal("addTBR")}
         FinishedBooks={finishedBooks}
+        onDelete={() => setActiveModal("deleteBook")}
       />
 
       <BookFormModal

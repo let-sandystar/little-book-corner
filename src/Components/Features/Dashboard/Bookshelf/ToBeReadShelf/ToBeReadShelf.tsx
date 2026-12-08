@@ -7,12 +7,14 @@ interface IToBeReadShelfProps {
   TBRBooks: TBRBook[];
   onStartReading: (book: TBRBook) => void;
   onAddBook: () => void;
+  onDelete?: () => void;
 }
 
 const ToBeReadShelf = ({
   TBRBooks,
   onStartReading,
   onAddBook,
+  onDelete,
 }: IToBeReadShelfProps) => {
   return (
     <section className={styles.Shelf}>
@@ -21,6 +23,7 @@ const ToBeReadShelf = ({
           key={book.id}
           Book={book}
           onStartReading={() => onStartReading(book)}
+          onDelete={onDelete}
         />
       ))}
       <AddTBRBook onClick={onAddBook} />

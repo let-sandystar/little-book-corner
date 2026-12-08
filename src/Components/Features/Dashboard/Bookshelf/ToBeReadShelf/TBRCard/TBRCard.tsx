@@ -6,9 +6,10 @@ import styles from "./TBRCard.module.css";
 interface ITBRCardProps {
   Book: TBRBook;
   onStartReading: (book: TBRBook) => void;
+  onDelete?: () => void;
 }
 
-const TBRCard = ({ Book, onStartReading }: ITBRCardProps) => {
+const TBRCard = ({ Book, onStartReading, onDelete }: ITBRCardProps) => {
   const authorText = Book.author.join(", ");
 
   return (
@@ -42,6 +43,17 @@ const TBRCard = ({ Book, onStartReading }: ITBRCardProps) => {
           size="xsmall"
           onClick={() => onStartReading(Book)}
         />
+        {onDelete && (
+          <Button
+            label="Remove"
+            buttonType="danger"
+            type="button"
+            size="xsmall"
+            onClick={() => {
+              onDelete();
+            }}
+          />
+        )}
       </div>
     </Card>
   );
