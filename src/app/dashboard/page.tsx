@@ -3,117 +3,53 @@
 import BookFormModal from "@/Components/Features/Dashboard/BookFormModal/BookFormModal";
 import LogProgressModal from "@/Components/Features/Dashboard/LogProgressModal/LogProgressModal";
 import CurrentReadingCard from "@/Components/Features/Dashboard/CurrentReading/CurrentReadingCard";
-import useLocalStorage from "@/hooks/useLocalStorage";
-import { Book, FinishedBook, ReadingBook, TBRBook } from "@/types/Book.types";
-import { useState } from "react";
 import ConfirmDeleteModal from "@/Components/Features/Dashboard/ConfirmDeleteModal/ConfirmDeleteModal";
 import AddBookModal from "@/Components/Features/Dashboard/AddBookModal/AddBookModal";
 import Bookshelf from "@/Components/Features/Dashboard/Bookshelf/Bookshelf";
-import { bookExists } from "@/utils/duplicatesHelper";
+import useDashboard from "@/hooks/useDashboard";
 
 export default function Dashboard() {
-  const [readingBook, setReadingBook] = useLocalStorage<ReadingBook | null>(
-    "currentBook",
-    null,
-  );
-
-  type ModalType =
-    | "addBook"
-    | "addTBR"
-    | "logProgress"
-    | "editBook"
-    | "startReading"
-    | "deleteBook"
-    | null;
-  const [activeModal, setActiveModal] = useState<ModalType>(null);
-  const [bookToStartReading, setBookToStartReading] =
-    useState<ReadingBook | null>(null);
-  const [tbrBooks, setTbrBooks] = useLocalStorage<TBRBook[]>("tbrBooks", []);
-  const [finishedBooks, setFinishedBooks] = useLocalStorage<FinishedBook[]>(
-    "finishedBooks",
-    [],
-  );
-
-  const addToTBR = (book: Book) => {
-    if (bookExists(book.id, tbrBooks)) {
-      alert("You already have this book in your TBR shelf");
-      return;
-    }
-
-    const newTBRBook: TBRBook = {
-      id: book.id,
-      title: book.title,
-      author: book.author,
-      publisher: book.publisher,
-      releaseDate: book.releaseDate,
-      totalPages: book.totalPages,
-      imgUrl: book.imgUrl,
-      genres: book.genres,
-      description: book.description,
-      addedAt: new Date().toLocaleDateString("sv-SE"),
-    };
-
-    setTbrBooks([newTBRBook, ...tbrBooks]);
-  };
-
-  const startReadingFromTBR = (book: TBRBook) => {
-    setBookToStartReading({
-      ...book,
-      currentPage: 0,
-      startedAt: new Date().toLocaleDateString("sv-SE"),
-    });
-
-    setActiveModal("startReading");
-  };
-
-  const handleFinishedBook = () => {
-    if (!readingBook) {
-      return;
-    }
-
-    const finishedBook: FinishedBook = {
-      ...readingBook,
-      finishedAt: new Date().toLocaleDateString("sv-SE"),
-      points: 100,
-    };
-
-    if (bookExists(finishedBook.id, finishedBooks)) {
-      alert("You have already read this book and earned points for it");
-      return;
-    }
-    setFinishedBooks([finishedBook, ...finishedBooks]);
-
-    setReadingBook(null);
-
-    console.log("FINSHED BOOK:", finishedBook);
-  };
+  const {
+    activeModal,
+    addToTBR,
+    bookToStartReading,
+    closeModal,
+    deleteReadingBook,
+    finishReading,
+    finishedBooks,
+    openModal,
+    readingBook,
+    saveNewBook,
+    saveStartedBook,
+    startReadingFromBook,
+    startReadingFromTBR,
+    tbrBooks,
+    setReadingBook,
+  } = useDashboard();
 
   return (
     <main>
       <h1>Dashboard</h1>
       <CurrentReadingCard
         readingBook={readingBook}
-        onAddBook={() => setActiveModal("addBook")}
-        onLogProgress={() => setActiveModal("logProgress")}
-        onEdit={() => setActiveModal("editBook")}
-        onFinishedBook={handleFinishedBook}
+        onAddBook={() => openModal("addBook")}
+        onLogProgress={() => openModal("logProgress")}
+        onEdit={() => openModal("editBook")}
+        onFinishedBook={finishReading}
       />
 
       <Bookshelf
         TBRBooks={tbrBooks}
         onStartReading={startReadingFromTBR}
-        onAddBook={() => setActiveModal("addTBR")}
+        onAddBook={() => openModal("addTBR")}
         FinishedBooks={finishedBooks}
-        onDelete={() => setActiveModal("deleteBook")}
+        onDelete={() => openModal("deleteBook")}
       />
 
       <BookFormModal
         show={activeModal === "startReading"}
-        onClose={() => setActiveModal(null)}
-        onSave={(book) => {
-          setReadingBook(book);
-          setTbrBooks(tbrBooks.filter((tbrBook) => tbrBook.id !== book.id));
-        }}
+        onClose={closeModal}
+        onSave={saveStartedBook}
         mode="current"
         defaultBook={bookToStartReading ?? undefined}
       />
@@ -121,25 +57,12 @@ export default function Dashboard() {
       <AddBookModal
         show={activeModal === "addBook" || activeModal === "addTBR"}
         mode={activeModal === "addTBR" ? "tbr" : "current"}
-        onClose={() => setActiveModal(null)}
-        onSave={(book) => {
-          if (activeModal === "addTBR") {
-            addToTBR(book);
-          } else {
-            setReadingBook(book);
-          }
-        }}
-        onStartReading={(book: Book) => {
-          setBookToStartReading({
-            ...book,
-            currentPage: 0,
-            startedAt: new Date().toLocaleDateString("sv-SE"),
-          });
-          setActiveModal("startReading");
-        }}
+        onClose={closeModal}
+        onSave={saveNewBook}
+        onStartReading={startReadingFromBook}
         onAddTBR={(book) => {
           addToTBR(book);
-          setActiveModal(null);
+          closeModal();
         }}
       />
 
@@ -147,16 +70,16 @@ export default function Dashboard() {
         <>
           <BookFormModal
             show={activeModal === "editBook"}
-            onClose={() => setActiveModal(null)}
+            onClose={closeModal}
             onSave={setReadingBook}
             mode="current"
             defaultBook={readingBook}
-            onDelete={() => setActiveModal("deleteBook")}
+            onDelete={() => openModal("deleteBook")}
           />
 
           <LogProgressModal
             show={activeModal === "logProgress"}
-            onClose={() => setActiveModal(null)}
+            onClose={closeModal}
             onSave={setReadingBook}
             readingBook={readingBook}
           />
@@ -164,11 +87,8 @@ export default function Dashboard() {
           <ConfirmDeleteModal
             object={readingBook?.title}
             show={activeModal === "deleteBook"}
-            onClose={() => setActiveModal(null)}
-            onConfirm={() => {
-              setReadingBook(null);
-              setActiveModal(null);
-            }}
+            onClose={closeModal}
+            onConfirm={deleteReadingBook}
           />
         </>
       )}

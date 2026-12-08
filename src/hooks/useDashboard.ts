@@ -1,0 +1,117 @@
+"use client";
+
+import { useState } from "react";
+import useLocalStorage from "@/hooks/useLocalStorage";
+import { Book, FinishedBook, ReadingBook, TBRBook } from "@/types/Book.types";
+import { bookExists } from "@/utils/duplicatesHelper";
+
+type ModalType =
+  | "addBook"
+  | "addTBR"
+  | "logProgress"
+  | "editBook"
+  | "startReading"
+  | "deleteBook"
+  | null;
+
+const createReadingBook = (book: Book): ReadingBook => ({
+  ...book,
+  currentPage: 0,
+  startedAt: new Date().toLocaleDateString("sv-SE"),
+});
+
+export default function useDashboard() {
+  const [readingBook, setReadingBook] = useLocalStorage<ReadingBook | null>(
+    "currentBook",
+    null,
+  );
+  const [tbrBooks, setTbrBooks] = useLocalStorage<TBRBook[]>("tbrBooks", []);
+  const [finishedBooks, setFinishedBooks] = useLocalStorage<FinishedBook[]>(
+    "finishedBooks",
+    [],
+  );
+  const [activeModal, setActiveModal] = useState<ModalType>(null);
+  const [bookToStartReading, setBookToStartReading] =
+    useState<ReadingBook | null>(null);
+
+  const addToTBR = (book: Book) => {
+    if (bookExists(book.id, tbrBooks)) {
+      alert("You already have this book in your TBR shelf");
+      return;
+    }
+
+    const newTBRBook: TBRBook = {
+      ...book,
+      addedAt: new Date().toLocaleDateString("sv-SE"),
+    };
+
+    setTbrBooks([newTBRBook, ...tbrBooks]);
+  };
+
+  const startReadingFromTBR = (book: TBRBook) => {
+    setBookToStartReading(createReadingBook(book));
+    setActiveModal("startReading");
+  };
+
+  const startReadingFromBook = (book: Book) => {
+    setBookToStartReading(createReadingBook(book));
+    setActiveModal("startReading");
+  };
+
+  const saveStartedBook = (book: ReadingBook) => {
+    setReadingBook(book);
+    setTbrBooks(tbrBooks.filter((tbrBook) => tbrBook.id !== book.id));
+  };
+
+  const saveNewBook = (book: ReadingBook) => {
+    if (activeModal === "addTBR") {
+      addToTBR(book);
+    } else {
+      setReadingBook(book);
+    }
+  };
+
+  const finishReading = () => {
+    if (!readingBook) {
+      return;
+    }
+
+    const finishedBook: FinishedBook = {
+      ...readingBook,
+      finishedAt: new Date().toLocaleDateString("sv-SE"),
+      points: 100,
+    };
+
+    if (bookExists(finishedBook.id, finishedBooks)) {
+      alert("You have already read this book and earned points for it");
+      return;
+    }
+    setFinishedBooks([finishedBook, ...finishedBooks]);
+    setReadingBook(null);
+
+    console.log("FINSHED BOOK:", finishedBook);
+  };
+
+  const deleteReadingBook = () => {
+    setReadingBook(null);
+    setActiveModal(null);
+  };
+
+  return {
+    activeModal,
+    addToTBR,
+    bookToStartReading,
+    closeModal: () => setActiveModal(null),
+    deleteReadingBook,
+    finishReading,
+    finishedBooks,
+    openModal: setActiveModal,
+    readingBook,
+    saveNewBook,
+    saveStartedBook,
+    startReadingFromBook,
+    startReadingFromTBR,
+    tbrBooks,
+    setReadingBook,
+  };
+}
