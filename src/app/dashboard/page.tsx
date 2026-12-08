@@ -52,7 +52,7 @@ export default function Dashboard() {
       addedAt: new Date().toLocaleDateString("sv-SE"),
     };
 
-    setTbrBooks([...tbrBooks, newTBRBook]);
+    setTbrBooks([newTBRBook, ...tbrBooks]);
   };
 
   const startReadingFromTBR = (book: TBRBook) => {
@@ -79,7 +79,7 @@ export default function Dashboard() {
     if (bookExists(finishedBook.id, finishedBooks)) {
       return;
     }
-    setFinishedBooks([...finishedBooks, finishedBook]);
+    setFinishedBooks([finishedBook, ...finishedBooks]);
 
     setReadingBook(null);
 
