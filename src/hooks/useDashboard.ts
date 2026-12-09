@@ -71,6 +71,8 @@ export default function useDashboard() {
     }
   };
 
+  const POINTS_PER_BOOK = 30;
+
   const finishReading = () => {
     if (!readingBook) {
       return;
@@ -79,7 +81,7 @@ export default function useDashboard() {
     const finishedBook: FinishedBook = {
       ...readingBook,
       finishedAt: new Date().toLocaleDateString("sv-SE"),
-      points: 30,
+      points: POINTS_PER_BOOK,
     };
 
     if (bookExists(finishedBook.id, finishedBooks)) {
