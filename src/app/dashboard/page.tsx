@@ -7,6 +7,7 @@ import ConfirmDeleteModal from "@/Components/Features/Dashboard/ConfirmDeleteMod
 import AddBookModal from "@/Components/Features/Dashboard/AddBookModal/AddBookModal";
 import Bookshelf from "@/Components/Features/Dashboard/Bookshelf/Bookshelf";
 import useDashboard from "@/hooks/useDashboard";
+import Card from "@/Components/Blocks/Card/Card";
 
 export default function Dashboard() {
   const {
@@ -25,11 +26,13 @@ export default function Dashboard() {
     startReadingFromTBR,
     tbrBooks,
     setReadingBook,
+    totalPoints,
   } = useDashboard();
 
   return (
     <main>
       <h1>Dashboard</h1>
+      <Card>{totalPoints} gold</Card>
       <CurrentReadingCard
         readingBook={readingBook}
         onAddBook={() => openModal("addBook")}

@@ -79,18 +79,19 @@ export default function useDashboard() {
     const finishedBook: FinishedBook = {
       ...readingBook,
       finishedAt: new Date().toLocaleDateString("sv-SE"),
-      points: 100,
+      points: 30,
     };
 
     if (bookExists(finishedBook.id, finishedBooks)) {
       alert("You have already read this book and earned points for it");
       return;
     }
+
     setFinishedBooks([finishedBook, ...finishedBooks]);
     setReadingBook(null);
-
-    console.log("FINSHED BOOK:", finishedBook);
   };
+
+  const totalPoints = finishedBooks.reduce((sum, book) => sum + book.points, 0);
 
   const deleteReadingBook = () => {
     setReadingBook(null);
@@ -113,5 +114,6 @@ export default function useDashboard() {
     startReadingFromTBR,
     tbrBooks,
     setReadingBook,
+    totalPoints,
   };
 }
