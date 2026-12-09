@@ -3,6 +3,7 @@ import Button from "@/Components/Elements/Button/Button";
 import Progressbar from "@/Components/Elements/Progressbar/Progressbar";
 import { FinishedBook, ReadingBook } from "@/types/Book.types";
 import styles from "./CurrentReadingCard.module.css";
+import Pill from "@/Components/Elements/Pill/Pill";
 
 interface ICurrentReadingCardProps {
   readingBook?: ReadingBook | null;
@@ -50,10 +51,11 @@ const CurrentReadingCard = ({
       className={isFinished ? `${styles.Finished}` : ""}
       children={
         <>
-          {readingBook.genres.map((genre) => (
-            <p key={genre}>{genre}</p>
-          ))}
-          {/* replace with pills later*/}
+          <div className={styles.Genres}>
+            {readingBook.genres.map((genre) => (
+              <Pill key={genre} label={genre} color="secondary" />
+            ))}
+          </div>
           {readingBook.imgUrl ? (
             <img
               src={readingBook.imgUrl}

@@ -10,8 +10,15 @@
   width: clamp(120px, 20vw, 180px);
   border: 8px solid #1a1829;
   box-shadow: 0 var(--border-width) 0 var(--border-dark);
+  margin-top: var(--spacing-md);
 }
 
 .InfoText {
   color: var(--color-text-primary-soft);
+}
+
+.Genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
 }
