@@ -1,7 +1,12 @@
 import Card from "@/Components/Blocks/Card/Card";
+import Button from "@/Components/Elements/Button/Button";
 import styles from "./RoomPreview.module.css";
 
-const RoomPreview = () => {
+interface IRoomPreviewProps {
+  onOpenRoom?: () => void;
+}
+
+const RoomPreview = ({ onOpenRoom }: IRoomPreviewProps) => {
   return (
     <Card>
       <img
@@ -9,6 +14,11 @@ const RoomPreview = () => {
         alt="Your reading room"
         className={styles.Img}
       />
+      {onOpenRoom && (
+        <div className="button-group">
+          <Button label="Go to my room" onClick={onOpenRoom} />
+        </div>
+      )}
     </Card>
   );
 };

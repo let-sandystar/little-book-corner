@@ -9,6 +9,7 @@ import Bookshelf from "@/Components/Features/Dashboard/Bookshelf/Bookshelf";
 import useDashboard from "@/hooks/useDashboard";
 import Card from "@/Components/Blocks/Card/Card";
 import RoomPreview from "@/Components/Features/Room/RoomPreview/RoomPreview";
+import { useRouter } from "next/navigation";
 
 export default function Dashboard() {
   const {
@@ -32,12 +33,13 @@ export default function Dashboard() {
     setReadingBook,
     totalPoints,
   } = useDashboard();
+  const router = useRouter();
 
   return (
     <main>
       <h1>Dashboard</h1>
       <Card>{totalPoints} gold</Card>
-      <RoomPreview />
+      <RoomPreview onOpenRoom={() => router.push("/room")} />
       <CurrentReadingCard
         readingBook={readingBook}
         onAddBook={() => openModal("addBook")}
