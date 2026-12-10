@@ -12,6 +12,7 @@ export interface ShopItem {
   price: number;
   category: ShopCategory;
   imageUrl: string;
+  roomImageUrl?: string;
 }
 
 export const shopItems: ShopItem[] = [
@@ -41,63 +42,72 @@ export const shopItems: ShopItem[] = [
     name: "Dark Oak Floor",
     price: 240,
     category: "floor",
-    imageUrl: "/inventory/wooden_floor_dark_oak.png",
+    imageUrl: "/inventory/wooden_floor_dark_oak_shop.png",
+    roomImageUrl: "/inventory/wooden_floor_dark_oak.png",
   },
   {
     id: "wooden_floor_oak",
     name: "Oak Floor",
     price: 240,
     category: "floor",
-    imageUrl: "/inventory/wooden_floor_oak.png",
+    imageUrl: "/inventory/wooden_floor_oak_shop.png",
+    roomImageUrl: "/inventory/wooden_floor_oak.png",
   },
   {
     id: "wooden_floor_oak_washed",
     name: "Washed Oak Floor",
     price: 260,
     category: "floor",
-    imageUrl: "/inventory/wooden_floor_oak_washed.png",
+    imageUrl: "/inventory/wooden_floor_oak_washed_shop.png",
+    roomImageUrl: "/inventory/wooden_floor_oak_washed.png",
   },
   {
     id: "wooden_floor_white",
     name: "White Wooden Floor",
     price: 260,
     category: "floor",
-    imageUrl: "/inventory/wooden_floor_white.png",
+    imageUrl: "/inventory/wooden_floor_white_shop.png",
+    roomImageUrl: "/inventory/wooden_floor_white.png",
   },
   {
     id: "window_white",
     name: "White Framed Window",
     price: 200,
     category: "window",
-    imageUrl: "/inventory/window_white.png",
+    imageUrl: "/inventory/window_white_shop.png",
+    roomImageUrl: "/inventory/window_white.png",
   },
   {
     id: "window_wood",
     name: "Wood Framed Window",
     price: 200,
     category: "window",
-    imageUrl: "/inventory/window_wood.png",
+    imageUrl: "/inventory/window_wood_shop.png",
+    roomImageUrl: "/inventory/window_wood.png",
   },
   {
     id: "curtains_polka",
     name: "Polka Curtains",
     price: 60,
     category: "curtains",
-    imageUrl: "/inventory/curtains_polka.png",
+    imageUrl: "/inventory/curtains_polka_shop.png",
+    roomImageUrl: "/inventory/curtains_polka.png",
   },
   {
     id: "curtains_pale_purple",
     name: "Pale Purple Curtains",
     price: 60,
     category: "curtains",
-    imageUrl: "/inventory/curtains_pale_purple.png",
+    imageUrl: "/inventory/curtains_pale_purple_shop.png",
+    roomImageUrl: "/inventory/curtains_pale_purple.png",
   },
   {
     id: "curtains_yellow",
     name: "Yellow Curtains",
     price: 60,
     category: "curtains",
-    imageUrl: "/inventory/curtains_yellow.png",
+    imageUrl: "/inventory/curtains_yellow_shop.png",
+    roomImageUrl: "/inventory/curtains_yellow.png",
   },
   {
     id: "warmax_wood_bookshelf",
