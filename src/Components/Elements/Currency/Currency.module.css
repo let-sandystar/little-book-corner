@@ -1,0 +1,43 @@
+.Currency {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+
+  color: var(--color-text-yellow);
+}
+
+.Coin {
+  image-rendering: pixelated;
+}
+
+.small .Coin {
+  width: 16px;
+  height: 16px;
+}
+
+.medium .Coin {
+  width: 24px;
+  height: 24px;
+}
+
+.large .Coin {
+  width: 32px;
+  height: 32px;
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.large {
+  font-size: 1.5rem;
+}
+
+.VisuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
