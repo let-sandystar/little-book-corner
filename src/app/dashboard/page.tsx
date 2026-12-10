@@ -8,6 +8,7 @@ import AddBookModal from "@/Components/Features/Dashboard/AddBookModal/AddBookMo
 import Bookshelf from "@/Components/Features/Dashboard/Bookshelf/Bookshelf";
 import useDashboard from "@/hooks/useDashboard";
 import Card from "@/Components/Blocks/Card/Card";
+import RoomPreview from "@/Components/Features/Room/RoomPreview/RoomPreview";
 
 export default function Dashboard() {
   const {
@@ -36,6 +37,7 @@ export default function Dashboard() {
     <main>
       <h1>Dashboard</h1>
       <Card>{totalPoints} gold</Card>
+      <RoomPreview />
       <CurrentReadingCard
         readingBook={readingBook}
         onAddBook={() => openModal("addBook")}
