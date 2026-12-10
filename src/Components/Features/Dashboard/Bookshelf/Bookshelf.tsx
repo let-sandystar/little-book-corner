@@ -12,7 +12,7 @@ interface IBookshelfProps {
   onStartReading: (book: TBRBook) => void;
   onAddBook: () => void;
   FinishedBooks: FinishedBook[];
-  onDelete?: () => void;
+  onDelete?: (book: TBRBook) => void;
 }
 
 const Bookshelf = ({

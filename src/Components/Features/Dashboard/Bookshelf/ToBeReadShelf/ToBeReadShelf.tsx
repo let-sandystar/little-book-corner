@@ -7,7 +7,7 @@ interface IToBeReadShelfProps {
   TBRBooks: TBRBook[];
   onStartReading: (book: TBRBook) => void;
   onAddBook: () => void;
-  onDelete?: () => void;
+  onDelete?: (book: TBRBook) => void;
 }
 
 const ToBeReadShelf = ({
@@ -23,7 +23,7 @@ const ToBeReadShelf = ({
           key={book.id}
           Book={book}
           onStartReading={() => onStartReading(book)}
-          onDelete={onDelete}
+          onDelete={onDelete ? () => onDelete(book) : undefined}
         />
       ))}
       <AddTBRBook onClick={onAddBook} />

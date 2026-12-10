@@ -15,15 +15,18 @@ export default function Dashboard() {
     addToTBR,
     bookToStartReading,
     closeModal,
+    confirmRemoveTBR,
     deleteReadingBook,
     finishReading,
     finishedBooks,
     openModal,
     readingBook,
+    requestRemoveTBR,
     saveNewBook,
     saveStartedBook,
     startReadingFromBook,
     startReadingFromTBR,
+    tbrBookToDelete,
     tbrBooks,
     setReadingBook,
     totalPoints,
@@ -46,7 +49,14 @@ export default function Dashboard() {
         onStartReading={startReadingFromTBR}
         onAddBook={() => openModal("addTBR")}
         FinishedBooks={finishedBooks}
-        onDelete={() => openModal("deleteBook")}
+        onDelete={requestRemoveTBR}
+      />
+
+      <ConfirmDeleteModal
+        object={tbrBookToDelete?.title ?? ""}
+        show={activeModal === "deleteTBR"}
+        onClose={closeModal}
+        onConfirm={confirmRemoveTBR}
       />
 
       <BookFormModal

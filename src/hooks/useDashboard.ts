@@ -12,6 +12,7 @@ type ModalType =
   | "editBook"
   | "startReading"
   | "deleteBook"
+  | "deleteTBR"
   | null;
 
 const createReadingBook = (book: Book): ReadingBook => ({
@@ -33,6 +34,9 @@ export default function useDashboard() {
   const [activeModal, setActiveModal] = useState<ModalType>(null);
   const [bookToStartReading, setBookToStartReading] =
     useState<ReadingBook | null>(null);
+  const [tbrBookToDelete, setTbrBookToDelete] = useState<TBRBook | null>(
+    null,
+  );
 
   const addToTBR = (book: Book) => {
     if (bookExists(book.id, tbrBooks)) {
@@ -46,6 +50,21 @@ export default function useDashboard() {
     };
 
     setTbrBooks([newTBRBook, ...tbrBooks]);
+  };
+
+  const requestRemoveTBR = (book: TBRBook) => {
+    setTbrBookToDelete(book);
+    setActiveModal("deleteTBR");
+  };
+
+  const confirmRemoveTBR = () => {
+    if (!tbrBookToDelete) {
+      return;
+    }
+
+    setTbrBooks(tbrBooks.filter((book) => book.id !== tbrBookToDelete.id));
+    setTbrBookToDelete(null);
+    setActiveModal(null);
   };
 
   const startReadingFromTBR = (book: TBRBook) => {
@@ -105,15 +124,18 @@ export default function useDashboard() {
     addToTBR,
     bookToStartReading,
     closeModal: () => setActiveModal(null),
+    confirmRemoveTBR,
     deleteReadingBook,
     finishReading,
     finishedBooks,
     openModal: setActiveModal,
     readingBook,
+    requestRemoveTBR,
     saveNewBook,
     saveStartedBook,
     startReadingFromBook,
     startReadingFromTBR,
+    tbrBookToDelete,
     tbrBooks,
     setReadingBook,
     totalPoints,
