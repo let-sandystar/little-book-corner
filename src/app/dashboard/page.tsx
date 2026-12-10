@@ -10,6 +10,8 @@ import useDashboard from "@/hooks/useDashboard";
 import Card from "@/Components/Blocks/Card/Card";
 import RoomPreview from "@/Components/Features/Room/RoomPreview/RoomPreview";
 import { useRouter } from "next/navigation";
+import useWallet from "@/hooks/useWallet";
+import Currency from "@/Components/Elements/Currency/Currency";
 
 export default function Dashboard() {
   const {
@@ -31,14 +33,16 @@ export default function Dashboard() {
     tbrBookToDelete,
     tbrBooks,
     setReadingBook,
-    totalPoints,
   } = useDashboard();
   const router = useRouter();
+  const { balance } = useWallet(finishedBooks);
 
   return (
     <main>
       <h1>Dashboard</h1>
-      <Card>{totalPoints} gold</Card>
+      <Card>
+        <Currency amount={balance} size="large" />
+      </Card>
       <RoomPreview onOpenRoom={() => router.push("/room")} />
       <CurrentReadingCard
         readingBook={readingBook}
