@@ -30,6 +30,7 @@ export const Default: Story = {
         }
       >
         <InputField
+          type="text"
           label="Book title"
           placeholder="The Hobbit"
           onChange={() => {}}
