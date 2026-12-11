@@ -13,7 +13,28 @@ export interface ShopItem {
   category: ShopCategory;
   imageUrl: string;
   roomImageUrl?: string;
+  placement?: RoomPlacement;
+  // If none of them is placed in the room, the decoration is moved down to the floor.
+  restsOn?: string[];
+  // Optional own spot on the floor, for items that would overlap or float with FLOOR_BOTTOM
+  floorPlacement?: { left: number; bottom: number };
 }
+
+export interface RoomPlacement {
+  left: number;
+  bottom: number;
+  width: number;
+}
+
+// Where decorations end up when the furniture they stand on is missing
+export const FLOOR_BOTTOM = 100;
+
+export const LAYER_CATEGORIES: ShopCategory[] = [
+  "wallpaper",
+  "floor",
+  "window",
+  "curtains",
+];
 
 export const shopItems: ShopItem[] = [
   {
@@ -115,6 +136,7 @@ export const shopItems: ShopItem[] = [
     price: 270,
     category: "furniture",
     imageUrl: "/inventory/warmax_wood_bookshelf.png",
+    placement: { left: 185, bottom: 110, width: 192 },
   },
   {
     id: "warmax_white_bookshelf",
@@ -122,6 +144,7 @@ export const shopItems: ShopItem[] = [
     price: 270,
     category: "furniture",
     imageUrl: "/inventory/warmax_white_bookshelf.png",
+    placement: { left: 185, bottom: 110, width: 192 },
   },
   {
     id: "small_bookshelf",
@@ -129,6 +152,7 @@ export const shopItems: ShopItem[] = [
     price: 180,
     category: "furniture",
     imageUrl: "/inventory/small_bookshelf.png",
+    placement: { left: 715, bottom: 95, width: 192 },
   },
   {
     id: "wall_mounted_shelf",
@@ -136,6 +160,7 @@ export const shopItems: ShopItem[] = [
     price: 120,
     category: "furniture",
     imageUrl: "/inventory/wall_mounted_shelf.png",
+    placement: { left: 748, bottom: 330, width: 128 },
   },
   {
     id: "nightstand_wood",
@@ -143,6 +168,7 @@ export const shopItems: ShopItem[] = [
     price: 180,
     category: "furniture",
     imageUrl: "/inventory/nightstand_wood.png",
+    placement: { left: 515, bottom: 110, width: 96 },
   },
   {
     id: "nightstand_pale_pink",
@@ -150,6 +176,7 @@ export const shopItems: ShopItem[] = [
     price: 180,
     category: "furniture",
     imageUrl: "/inventory/nightstand_pale_pink.png",
+    placement: { left: 515, bottom: 110, width: 96 },
   },
   {
     id: "warmax_side_table_white",
@@ -157,6 +184,7 @@ export const shopItems: ShopItem[] = [
     price: 140,
     category: "furniture",
     imageUrl: "/inventory/warmax_side_table_white.png",
+    placement: { left: 400, bottom: 110, width: 96 },
   },
   {
     id: "green_lamp",
@@ -164,6 +192,8 @@ export const shopItems: ShopItem[] = [
     price: 80,
     category: "decorations",
     imageUrl: "/inventory/green_lamp.png",
+    placement: { left: 396, bottom: 206, width: 64 },
+    restsOn: ["warmax_side_table_white"],
   },
   {
     id: "cactus",
@@ -171,6 +201,8 @@ export const shopItems: ShopItem[] = [
     price: 90,
     category: "decorations",
     imageUrl: "/inventory/cactus.png",
+    placement: { left: 778, bottom: 260, width: 64 },
+    restsOn: ["small_bookshelf"],
   },
   {
     id: "golden_vine",
@@ -178,6 +210,9 @@ export const shopItems: ShopItem[] = [
     price: 90,
     category: "decorations",
     imageUrl: "/inventory/golden_vine.png",
+    placement: { left: 780, bottom: 322, width: 128 },
+    restsOn: ["wall_mounted_shelf"],
+    floorPlacement: { left: 640, bottom: 76 },
   },
   {
     id: "cup_of_coffee",
@@ -185,6 +220,8 @@ export const shopItems: ShopItem[] = [
     price: 30,
     category: "decorations",
     imageUrl: "/inventory/cup_of_coffee.png",
+    placement: { left: 515, bottom: 199, width: 64 },
+    restsOn: ["nightstand_wood", "nightstand_pale_pink"],
   },
   {
     id: "cup_of_matcha",
@@ -192,6 +229,8 @@ export const shopItems: ShopItem[] = [
     price: 40,
     category: "decorations",
     imageUrl: "/inventory/cup_of_matcha.png",
+    placement: { left: 560, bottom: 203, width: 51 },
+    restsOn: ["nightstand_wood", "nightstand_pale_pink"],
   },
   {
     id: "candle_purple",
@@ -199,5 +238,7 @@ export const shopItems: ShopItem[] = [
     price: 50,
     category: "decorations",
     imageUrl: "/inventory/candle_purple.png",
+    placement: { left: 445, bottom: 202, width: 64 },
+    restsOn: ["warmax_side_table_white"],
   },
 ];
