@@ -1,0 +1,50 @@
+.Navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 16px 24px;
+
+  background-color: var(--color-bg-darker);
+
+  border-bottom: 4px solid var(--border-dark);
+
+  box-shadow: 0 4px 0 var(--border-dark);
+  font-family: var(--font-silkscreen);
+}
+
+.Brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--color-text-primary);
+
+  text-decoration: none;
+}
+
+.Logo {
+  width: 32px;
+  height: 32px;
+
+  image-rendering: pixelated;
+}
+
+.Title {
+  font-size: 24px;
+}
+
+.Links {
+  display: flex;
+  gap: 24px;
+}
+
+.Links a {
+  color: var(--color-text-primary);
+
+  text-decoration: none;
+}
+
+.Active {
+  color: var(--color-primary-lighter) !important;
+}
