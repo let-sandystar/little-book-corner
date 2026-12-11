@@ -238,7 +238,7 @@ export const shopItems: ShopItem[] = [
     price: 50,
     category: "decorations",
     imageUrl: "/inventory/candle_purple.png",
-    placement: { left: 445, bottom: 202, width: 64 },
+    placement: { left: 438, bottom: 194, width: 64 },
     restsOn: ["warmax_side_table_white"],
   },
 ];
