@@ -24,10 +24,11 @@ export default function useWallet(finishedBooks: FinishedBook[]) {
 
   const buyItem = (item: ShopItem) => {
     if (isOwned(item) || !canAfford(item)) {
-      return;
+      return false;
     }
 
     setOwnedItemIds([...ownedItemIds, item.id]);
+    return true;
   };
 
   return { balance, earned, spent, ownedItemIds, isOwned, canAfford, buyItem };
