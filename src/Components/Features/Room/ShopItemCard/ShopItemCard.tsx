@@ -9,6 +9,8 @@ interface IShopItemCardProps {
   owned: boolean;
   canAfford: boolean;
   onBuy: (item: ShopItem) => void;
+  placed: boolean;
+  onTogglePlaced: (item: ShopItem) => void;
 }
 
 const ShopItemCard = ({
@@ -16,8 +18,11 @@ const ShopItemCard = ({
   owned,
   canAfford,
   onBuy,
+  placed,
+  onTogglePlaced,
 }: IShopItemCardProps) => {
-  const buttonLabel = owned ? "Owned" : canAfford ? "Buy" : "Not enough coins";
+  const buyLabel = canAfford ? "Buy" : "Not enough coins";
+  const placeLabel = placed ? "Remove from room" : "Place in room";
 
   return (
     <Card className={styles.ShopItemCard}>
@@ -31,14 +36,24 @@ const ShopItemCard = ({
       </div>
       <h3 className={styles.Title}>{item.name}</h3>
       <Currency amount={item.price} size="small" />
-      <Button
-        label={buttonLabel}
-        size="xsmall"
-        buttonType={owned ? "secondary" : "success"}
-        disabled={owned || !canAfford}
-        onClick={() => onBuy(item)}
-        ariaLabel={owned ? `${item.name} owned` : `Buy ${item.name}`}
-      />
+      {owned ? (
+        <Button
+          label={placeLabel}
+          size="xsmall"
+          buttonType={placed ? "secondary" : "primary"}
+          onClick={() => onTogglePlaced(item)}
+          ariaLabel={`${placeLabel}: ${item.name}`}
+        />
+      ) : (
+        <Button
+          label={buyLabel}
+          size="xsmall"
+          buttonType="success"
+          disabled={!canAfford}
+          onClick={() => onBuy(item)}
+          ariaLabel={`Buy ${item.name}`}
+        />
+      )}
     </Card>
   );
 };

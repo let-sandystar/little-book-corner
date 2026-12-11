@@ -11,6 +11,8 @@ interface IShopPanelProps {
   isOwned: (item: ShopItem) => boolean;
   canAfford: (item: ShopItem) => boolean;
   onBuy: (item: ShopItem) => void;
+  isPlaced: (item: ShopItem) => boolean;
+  onTogglePlaced: (item: ShopItem) => void;
 }
 
 const categoryLabels: Record<ShopCategory, string> = {
@@ -29,6 +31,8 @@ const ShopPanel = ({
   isOwned,
   canAfford,
   onBuy,
+  isPlaced,
+  onTogglePlaced,
 }: IShopPanelProps) => {
   const categories = Object.keys(categoryLabels) as ShopCategory[];
 
@@ -50,6 +54,8 @@ const ShopPanel = ({
                   owned={isOwned(item)}
                   canAfford={canAfford(item)}
                   onBuy={onBuy}
+                  placed={isPlaced(item)}
+                  onTogglePlaced={onTogglePlaced}
                 />
               ))}
           </div>

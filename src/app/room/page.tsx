@@ -8,12 +8,21 @@ import RoomPreview from "@/Components/Features/Room/RoomPreview/RoomPreview";
 import ShopPanel from "@/Components/Features/Room/ShopPanel/ShopPanel";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import useWallet from "@/hooks/useWallet";
+import useRoom from "@/hooks/useRoom";
+import { ShopItem } from "@/data/shopItems";
 import { FinishedBook } from "@/types/Book.types";
 
 const Room = () => {
   const [showShop, setShowShop] = useState(false);
   const [finishedBooks] = useLocalStorage<FinishedBook[]>("finishedBooks", []);
   const { balance, isOwned, canAfford, buyItem } = useWallet(finishedBooks);
+  const { placedItems, isPlaced, placeItem, togglePlaced } = useRoom();
+
+  const handleBuy = (item: ShopItem) => {
+    if (buyItem(item)) {
+      placeItem(item);
+    }
+  };
 
   return (
     <main>
@@ -26,14 +35,16 @@ const Room = () => {
         buttonType="secondary"
         onClick={() => setShowShop(true)}
       />
-      <RoomPreview />
+      <RoomPreview placedItems={placedItems} />
       <ShopPanel
         show={showShop}
         onClose={() => setShowShop(false)}
         balance={balance}
         isOwned={isOwned}
         canAfford={canAfford}
-        onBuy={buyItem}
+        onBuy={handleBuy}
+        isPlaced={isPlaced}
+        onTogglePlaced={togglePlaced}
       />
     </main>
   );
