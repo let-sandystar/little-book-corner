@@ -19,6 +19,7 @@ export interface ReadingBook extends Book {
 export interface FinishedBook extends Book {
   finishedAt: string;
   points: number;
+  newGenreBonus?: boolean;
 }
 
 export interface TBRBook extends Book {

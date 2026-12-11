@@ -4,6 +4,7 @@ import { useState } from "react";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { Book, FinishedBook, ReadingBook, TBRBook } from "@/types/Book.types";
 import { bookExists } from "@/utils/duplicatesHelper";
+import { getBookReward } from "@/utils/points";
 
 type ModalType =
   | "addBook"
@@ -34,9 +35,7 @@ export default function useDashboard() {
   const [activeModal, setActiveModal] = useState<ModalType>(null);
   const [bookToStartReading, setBookToStartReading] =
     useState<ReadingBook | null>(null);
-  const [tbrBookToDelete, setTbrBookToDelete] = useState<TBRBook | null>(
-    null,
-  );
+  const [tbrBookToDelete, setTbrBookToDelete] = useState<TBRBook | null>(null);
 
   const addToTBR = (book: Book) => {
     if (bookExists(book.id, tbrBooks)) {
@@ -90,17 +89,18 @@ export default function useDashboard() {
     }
   };
 
-  const POINTS_PER_BOOK = 30;
-
   const finishReading = () => {
     if (!readingBook) {
       return;
     }
 
+    const reward = getBookReward(readingBook, finishedBooks);
+
     const finishedBook: FinishedBook = {
       ...readingBook,
       finishedAt: new Date().toLocaleDateString("sv-SE"),
-      points: POINTS_PER_BOOK,
+      points: reward.points,
+      newGenreBonus: reward.isNewGenre,
     };
 
     if (bookExists(finishedBook.id, finishedBooks)) {
@@ -111,6 +111,10 @@ export default function useDashboard() {
     setFinishedBooks([finishedBook, ...finishedBooks]);
     setReadingBook(null);
   };
+
+  const readingBookReward = readingBook
+    ? getBookReward(readingBook, finishedBooks)
+    : null;
 
   const totalPoints = finishedBooks.reduce((sum, book) => sum + book.points, 0);
 
@@ -127,6 +131,7 @@ export default function useDashboard() {
     confirmRemoveTBR,
     deleteReadingBook,
     finishReading,
+    readingBookReward,
     finishedBooks,
     openModal: setActiveModal,
     readingBook,
