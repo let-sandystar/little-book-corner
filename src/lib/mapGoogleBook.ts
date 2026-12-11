@@ -1,4 +1,5 @@
 import { Book } from "@/types/Book.types";
+import { mapGoogleCategory } from "@/data/genres";
 
 interface IGoogleBook {
   id: string;
@@ -29,7 +30,7 @@ export const mapGoogleBook = (googleBook: IGoogleBook): Book => {
     releaseDate: volumeInfo.publishedDate,
     totalPages: volumeInfo.pageCount ?? 0,
     imgUrl: volumeInfo.imageLinks?.thumbnail,
-    genres: volumeInfo.categories ?? [],
+    genres: [mapGoogleCategory(volumeInfo.categories)],
     description: volumeInfo.description,
   };
 };

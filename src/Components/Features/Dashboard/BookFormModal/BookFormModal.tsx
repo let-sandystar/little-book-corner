@@ -1,6 +1,8 @@
 import Modal from "@/Components/Blocks/Modal/Modal";
 import Button from "@/Components/Elements/Button/Button";
 import InputField from "@/Components/Elements/InputField/InputField";
+import SelectField from "@/Components/Elements/SelectField/SelectField";
+import { GENRES, getBookGenre } from "@/data/genres";
 import { CurrentBookForm, ReadingBook } from "@/types/Book.types";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -22,7 +24,7 @@ const getFormValues = (book: ReadingBook): CurrentBookForm => ({
   title: book.title,
   author: book.author.join(", "),
   pages: book.totalPages,
-  genre: book.genres.join(", "),
+  genre: getBookGenre(book.genres),
   startedAt: book.startedAt,
   currentPage: book.currentPage,
   image: book.imgUrl,
@@ -79,9 +81,7 @@ const BookFormModal = ({
       author: data.author.split(",").map((author) => author.trim()),
       imgUrl: imageUrl,
       totalPages: data.pages,
-      genres: data.genre
-        ? data.genre.split(",").map((genre) => genre.trim())
-        : [],
+      genres: data.genre ? [data.genre] : [],
       currentPage: data.currentPage || 0,
       startedAt: data.startedAt || new Date().toLocaleDateString("sv-SE"),
     };
@@ -127,7 +127,14 @@ const BookFormModal = ({
           valueAsNumber: true,
         })}
       />
-      <InputField type="text" label="Genre" {...register("genre")} />
+      <SelectField
+        id="genre"
+        label="Genre"
+        options={GENRES}
+        placeholder="Choose a genre"
+        error={errors.genre?.message}
+        {...register("genre", { required: "Choose a genre" })}
+      />
       {mode === "current" && (
         <>
           <InputField
