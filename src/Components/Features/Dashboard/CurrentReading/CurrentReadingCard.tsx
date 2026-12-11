@@ -4,6 +4,7 @@ import Progressbar from "@/Components/Elements/Progressbar/Progressbar";
 import { FinishedBook, ReadingBook } from "@/types/Book.types";
 import styles from "./CurrentReadingCard.module.css";
 import Pill from "@/Components/Elements/Pill/Pill";
+import { BookReward, NEW_GENRE_BONUS } from "@/utils/points";
 
 interface ICurrentReadingCardProps {
   readingBook?: ReadingBook | null;
@@ -11,6 +12,7 @@ interface ICurrentReadingCardProps {
   onLogProgress: () => void;
   onEdit: () => void;
   onFinishedBook?: () => void;
+  reward?: BookReward | null;
 }
 
 const CurrentReadingCard = ({
@@ -19,6 +21,7 @@ const CurrentReadingCard = ({
   onLogProgress,
   onEdit,
   onFinishedBook,
+  reward,
 }: ICurrentReadingCardProps) => {
   if (!readingBook) {
     return (
@@ -69,7 +72,10 @@ const CurrentReadingCard = ({
           <h2>{readingBook.title}</h2>
           {isFinished ? (
             <p className={styles.InfoText}>
-              congratulations, you have earned yourself ... points to shop for!
+              Congratulations, you have earned yourself {reward?.points} coins
+              to shop for!
+              {reward?.isNewGenre &&
+                ` That includes a ${NEW_GENRE_BONUS} coins bonus for reading your first ${reward.genre} book!`}
             </p>
           ) : (
             <p className={styles.InfoText}>

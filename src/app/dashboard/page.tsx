@@ -23,6 +23,7 @@ export default function Dashboard() {
     confirmRemoveTBR,
     deleteReadingBook,
     finishReading,
+    readingBookReward,
     finishedBooks,
     openModal,
     readingBook,
@@ -55,6 +56,7 @@ export default function Dashboard() {
         onLogProgress={() => openModal("logProgress")}
         onEdit={() => openModal("editBook")}
         onFinishedBook={finishReading}
+        reward={readingBookReward}
       />
 
       <Bookshelf

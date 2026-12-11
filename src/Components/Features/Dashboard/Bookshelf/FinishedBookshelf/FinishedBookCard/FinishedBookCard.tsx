@@ -29,6 +29,7 @@ const FinishedBookCard = ({ Book }: IFinishedBookCard) => {
           <p className={styles.Author}>{authorText}</p>
           <p>Finished: {Book.finishedAt}</p>
           <p>Points: {Book.points}</p>
+          {Book.newGenreBonus && <p>New genre bonus!</p>}
         </div>
       </div>
     </Card>
