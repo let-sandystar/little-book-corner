@@ -1,0 +1,43 @@
+.Wrapper {
+  display: grid;
+  gap: var(--spacing-sm);
+  font-weight: bold;
+}
+
+.Error {
+  .Select {
+    color: var(--color-danger);
+    border: 3px solid var(--color-danger);
+
+    box-shadow: 0 var(--shadow-offset) 0 var(--color-danger);
+  }
+
+  .Text {
+    color: var(--color-danger);
+    padding: 0px 15px;
+    margin: 0px;
+  }
+}
+
+.Label {
+  color: #222222;
+}
+
+.Select {
+  height: 50px;
+  border: 2px solid var(--border-dark);
+  padding-inline: var(--spacing-md);
+  background-color: var(--color-bg-light);
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  cursor: pointer;
+
+  &:hover {
+    border: 1px solid var(--border-lighter);
+  }
+  &:focus-visible {
+    box-shadow:
+      0 var(--shadow-offset) 0 var(--border-dark),
+      0 0 0 2px var(--color-bg-darker);
+  }
+}
