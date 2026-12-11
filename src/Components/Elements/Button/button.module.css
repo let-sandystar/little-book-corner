@@ -1,4 +1,4 @@
-.button {
+.Button {
   border: none;
   cursor: pointer;
   font-family: var(--font-pixelify);
@@ -9,13 +9,26 @@
 
   transition: transform 0.1s;
 
-  &:active {
+  &:active:not(:disabled) {
     transform: translateY(2px);
     box-shadow: 0 var(--border-width) 0 var(--border-lighter);
   }
 }
 
-/* Sizes */
+.Button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  filter: grayscale(25%);
+  border-bottom-width: 2px;
+  transform: none;
+}
+
+.Button:disabled:hover {
+  opacity: 0.7;
+  filter: grayscale(25%);
+  border-bottom-width: 2px;
+  transform: none;
+}
 
 .xsmall {
   padding: 4px 8px;
@@ -37,16 +50,14 @@
   font-size: 1.125rem;
 }
 
-/* Variants */
-
 .primary {
   background-color: var(--color-primary);
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: var(--color-primary-lighter);
   }
 
-  &:active {
+  &:active:not(:disabled) {
     background-color: var(--color-primary-dark);
   }
 }
@@ -55,11 +66,11 @@
   background-color: var(--color-secondary);
   color: var(--color-text-secondary);
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: var(--color-warning);
   }
 
-  &:active {
+  &:active:not(:disabled) {
     background-color: var(--color-secondary-dark);
   }
 }
@@ -67,11 +78,11 @@
 .success {
   background-color: var(--color-success);
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: var(--color-success-lighter);
   }
 
-  &:active {
+  &:active:not(:disabled) {
     background-color: var(--color-success-dark);
   }
 }
@@ -79,11 +90,11 @@
 .danger {
   background-color: var(--color-danger);
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: var(--color-danger-lighter);
   }
 
-  &:active {
+  &:active:not(:disabled) {
     background-color: var(--color-danger-dark);
   }
 }

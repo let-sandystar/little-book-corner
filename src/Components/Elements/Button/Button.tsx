@@ -19,7 +19,7 @@ const Button = ({
       id={id}
       aria-label={ariaLabel}
       className={`
-        ${styles.button}
+        ${styles.Button}
         ${styles[size]}
         ${styles[buttonType]}
       `}
