@@ -3,6 +3,10 @@
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { LAYER_CATEGORIES, ShopItem, shopItems } from "@/data/shopItems";
 
+const getSlot = (item: ShopItem) =>
+  item.slot ??
+  (LAYER_CATEGORIES.includes(item.category) ? item.category : undefined);
+
 export default function useRoom() {
   const [placedItemIds, setPlacedItemIds] = useLocalStorage<string[]>(
     "placedItems",
@@ -16,15 +20,12 @@ export default function useRoom() {
       return;
     }
 
-    // A room can only have one wallpaper, floor, window and curtain,
-    // so placing one removes the other items in the same layer category
-    const isLayer = LAYER_CATEGORIES.includes(item.category);
-    const keptIds = isLayer
-      ? placedItemIds.filter(
-          (id) =>
-            shopItems.find((shopItem) => shopItem.id === id)?.category !==
-            item.category,
-        )
+    const slot = getSlot(item);
+    const keptIds = slot
+      ? placedItemIds.filter((id) => {
+          const placedItem = shopItems.find((shopItem) => shopItem.id === id);
+          return !placedItem || getSlot(placedItem) !== slot;
+        })
       : placedItemIds;
 
     setPlacedItemIds([...keptIds, item.id]);
