@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import Progressbar from "./Progressbar";
 
 const meta: Meta<typeof Progressbar> = {
