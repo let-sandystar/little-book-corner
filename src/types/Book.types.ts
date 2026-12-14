@@ -20,6 +20,7 @@ export interface FinishedBook extends Book {
   finishedAt: string;
   points: number;
   newGenreBonus?: boolean;
+  targetDateBonus?: boolean;
 }
 
 export interface TBRBook extends Book {
@@ -33,6 +34,7 @@ export interface CurrentBookForm {
   genre?: string;
   image?: string | FileList;
   startedAt?: string;
+  targetDate?: string;
   currentPage?: number;
   totalPages?: number;
 }
