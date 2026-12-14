@@ -23,16 +23,22 @@ const SearchBookPanel = ({
   const [error, setError] = useState<string | false>(false);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
+  const [hasSearched, setHasSearched] = useState(false);
 
   const onSubmit = async (data: { searchQuery: string }) => {
+    if (!data.searchQuery?.trim()) {
+      return;
+    }
+
     setBookResult([]);
+    setHasSearched(false);
     setError(false);
     setIsLoading(true);
 
     try {
       const books = await searchBooks(data.searchQuery);
-      console.log("BOOKS:", books);
       setBookResult(books);
+      setHasSearched(true);
     } catch (error) {
       setError(
         error instanceof Error ? error.message : "Failed to get book data",
@@ -56,6 +62,9 @@ const SearchBookPanel = ({
       </form>
       {error && <p>An error occured while searching</p>}
       {isLoading && <p>Loading..</p>}
+      {hasSearched && !isLoading && bookResult.length === 0 && (
+        <p>No books found. Try another title or add the book manually.</p>
+      )}
 
       <div className={styles.ResultList}>
         {bookResult.map((book) => {
