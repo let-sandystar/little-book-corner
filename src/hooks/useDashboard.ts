@@ -76,16 +76,31 @@ export default function useDashboard() {
     setActiveModal("startReading");
   };
 
-  const saveStartedBook = (book: ReadingBook) => {
+  const replaceReadingBook = (book: ReadingBook) => {
+    const remainingTBR = tbrBooks.filter((tbrBook) => tbrBook.id !== book.id);
+
+    if (readingBook && readingBook.id !== book.id) {
+      const previousBook: TBRBook = {
+        ...readingBook,
+        addedAt: new Date().toLocaleDateString("sv-SE"),
+      };
+      setTbrBooks([previousBook, ...remainingTBR]);
+    } else {
+      setTbrBooks(remainingTBR);
+    }
+
     setReadingBook(book);
-    setTbrBooks(tbrBooks.filter((tbrBook) => tbrBook.id !== book.id));
+  };
+
+  const saveStartedBook = (book: ReadingBook) => {
+    replaceReadingBook(book);
   };
 
   const saveNewBook = (book: ReadingBook) => {
     if (activeModal === "addTBR") {
       addToTBR(book);
     } else {
-      setReadingBook(book);
+      replaceReadingBook(book);
     }
   };
 
