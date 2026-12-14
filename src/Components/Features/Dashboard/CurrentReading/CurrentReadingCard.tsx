@@ -4,11 +4,7 @@ import Progressbar from "@/Components/Elements/Progressbar/Progressbar";
 import { ReadingBook } from "@/types/Book.types";
 import styles from "./CurrentReadingCard.module.css";
 import Pill from "@/Components/Elements/Pill/Pill";
-import {
-  BookReward,
-  NEW_GENRE_BONUS,
-  TARGET_DATE_BONUS,
-} from "@/utils/points";
+import { BookReward, NEW_GENRE_BONUS, TARGET_DATE_BONUS } from "@/utils/points";
 import { getReadingGoalStatus } from "@/utils/readingGoal";
 
 interface ICurrentReadingCardProps {
@@ -41,7 +37,6 @@ const CurrentReadingCard = ({
     );
   }
 
-  // Guard against division by zero for books without a page count
   const progress =
     readingBook.totalPages > 0
       ? Math.round((readingBook.currentPage / readingBook.totalPages) * 100)
