@@ -22,3 +22,11 @@
   flex-wrap: wrap;
   gap: var(--spacing-sm);
 }
+
+.Goal {
+  padding: var(--spacing-sm) var(--spacing-md);
+
+  background-color: var(--color-bg);
+  border-left: var(--border-width-thicker) solid var(--color-secondary);
+  color: var(--color-text-primary);
+}

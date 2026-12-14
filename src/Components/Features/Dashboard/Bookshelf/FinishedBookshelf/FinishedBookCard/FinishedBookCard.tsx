@@ -30,6 +30,7 @@ const FinishedBookCard = ({ Book }: IFinishedBookCard) => {
           <p>Finished: {Book.finishedAt}</p>
           <p>Points: {Book.points}</p>
           {Book.newGenreBonus && <p>New genre bonus!</p>}
+          {Book.targetDateBonus && <p>Finished in time bonus!</p>}
         </div>
       </div>
     </Card>

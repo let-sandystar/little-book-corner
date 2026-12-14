@@ -4,7 +4,12 @@ import Progressbar from "@/Components/Elements/Progressbar/Progressbar";
 import { FinishedBook, ReadingBook } from "@/types/Book.types";
 import styles from "./CurrentReadingCard.module.css";
 import Pill from "@/Components/Elements/Pill/Pill";
-import { BookReward, NEW_GENRE_BONUS } from "@/utils/points";
+import {
+  BookReward,
+  NEW_GENRE_BONUS,
+  TARGET_DATE_BONUS,
+} from "@/utils/points";
+import { getReadingGoalStatus } from "@/utils/readingGoal";
 
 interface ICurrentReadingCardProps {
   readingBook?: ReadingBook | null;
@@ -48,6 +53,7 @@ const CurrentReadingCard = ({
 
   const isFinished = progress >= 100;
   const authorText = readingBook.author.join(", ");
+  const goal = getReadingGoalStatus(readingBook);
 
   return (
     <Card
@@ -76,10 +82,19 @@ const CurrentReadingCard = ({
               to shop for!
               {reward?.isNewGenre &&
                 ` That includes a ${NEW_GENRE_BONUS} coins bonus for reading your first ${reward.genre} book!`}
+              {reward?.isInTime &&
+                ` You also reached your target date and got a ${TARGET_DATE_BONUS} coins bonus!`}
             </p>
           ) : (
             <p className={styles.InfoText}>
               by {authorText} • started reading: {readingBook.startedAt}
+            </p>
+          )}
+          {goal && !isFinished && (
+            <p className={styles.Goal}>
+              {goal.isOverdue
+                ? `Your target date ${readingBook.targetDate} has passed. You can change it under Edit book.`
+                : `Read ${goal.pagesPerDay} pages per day to finish by ${readingBook.targetDate} (${goal.daysLeft} ${goal.daysLeft === 1 ? "day" : "days"} left) and earn a ${TARGET_DATE_BONUS} coins bonus!`}
             </p>
           )}
           <Card

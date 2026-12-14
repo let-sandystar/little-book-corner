@@ -101,6 +101,7 @@ export default function useDashboard() {
       finishedAt: new Date().toLocaleDateString("sv-SE"),
       points: reward.points,
       newGenreBonus: reward.isNewGenre,
+      targetDateBonus: reward.isInTime,
     };
 
     if (bookExists(finishedBook.id, finishedBooks)) {

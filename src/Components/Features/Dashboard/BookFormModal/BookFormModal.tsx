@@ -26,6 +26,7 @@ const getFormValues = (book: ReadingBook): CurrentBookForm => ({
   pages: book.totalPages,
   genre: getBookGenre(book.genres),
   startedAt: book.startedAt,
+  targetDate: book.targetDate,
   currentPage: book.currentPage,
   image: book.imgUrl,
 });
@@ -84,6 +85,7 @@ const BookFormModal = ({
       genres: data.genre ? [data.genre] : [],
       currentPage: data.currentPage || 0,
       startedAt: data.startedAt || new Date().toLocaleDateString("sv-SE"),
+      targetDate: data.targetDate || undefined,
     };
 
     onSave(newBook);
@@ -100,6 +102,7 @@ const BookFormModal = ({
   const saveButtonTitle = defaultBook ? "Save" : "Add";
 
   const totalPages = watch("pages");
+  const startedAt = watch("startedAt");
 
   const formFields = (
     <>
@@ -141,6 +144,19 @@ const BookFormModal = ({
             type="date"
             label="Started at"
             {...register("startedAt")}
+          />
+          <InputField
+            id="targetDate"
+            error={errors.targetDate?.message}
+            type="date"
+            label="Target date (optional)"
+            {...register("targetDate", {
+              validate: (value) =>
+                !value ||
+                !startedAt ||
+                value >= startedAt ||
+                "Target date can't be before the start date",
+            })}
           />
           <InputField
             error={errors.currentPage?.message}
