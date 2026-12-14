@@ -11,6 +11,8 @@ const useLocalStorage = <T>(
   useEffect(() => {
     const value = localStorage.getItem(key);
     if (value !== null) {
+      // localStorage only exists in the browser, so the saved value is loaded after the first render
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setStoredValue(JSON.parse(value));
     }
   }, [key]);
