@@ -1,11 +1,8 @@
 "use client";
 
 import useLocalStorage from "@/hooks/useLocalStorage";
-import { LAYER_CATEGORIES, ShopItem, shopItems } from "@/data/shopItems";
-
-const getSlot = (item: ShopItem) =>
-  item.slot ??
-  (LAYER_CATEGORIES.includes(item.category) ? item.category : undefined);
+import { ShopItem, shopItems } from "@/data/shopItems";
+import { placeInSlot } from "@/utils/roomSlots";
 
 export default function useRoom() {
   const [placedItemIds, setPlacedItemIds] = useLocalStorage<string[]>(
@@ -16,19 +13,7 @@ export default function useRoom() {
   const isPlaced = (item: ShopItem) => placedItemIds.includes(item.id);
 
   const placeItem = (item: ShopItem) => {
-    if (isPlaced(item)) {
-      return;
-    }
-
-    const slot = getSlot(item);
-    const keptIds = slot
-      ? placedItemIds.filter((id) => {
-          const placedItem = shopItems.find((shopItem) => shopItem.id === id);
-          return !placedItem || getSlot(placedItem) !== slot;
-        })
-      : placedItemIds;
-
-    setPlacedItemIds([...keptIds, item.id]);
+    setPlacedItemIds(placeInSlot(placedItemIds, item));
   };
 
   const removeItem = (item: ShopItem) => {
