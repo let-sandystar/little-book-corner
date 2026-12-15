@@ -4,39 +4,60 @@
   --spacing-sm: 8px;
   --spacing-md: 16px;
   --spacing-lg: 24px;
+  --spacing-xl: 32px;
 
   --radius-sm: 4px;
   --radius-md: 8px;
 
   /********** Base HEX Colors  **********/
-  --color-primary: #4d6eb4;
-  --color-primary-lighter: #4d9be6;
-  --color-primary-dark: #405d99;
-  --color-secondary: #fbb954;
-  --color-secondary-dark: #e3a343;
+  --color-primary: #f2b04a;
+  --color-primary-lighter: #ffc96b;
+  --color-primary-dark: #d4922f;
+  --color-on-primary: #24170a;
 
-  --color-bg: #484a77;
-  --color-bg-md: #42446e;
-  --color-bg-darker: #2b2c45;
-  --color-bg-light: #fcf5f5;
+  /********** Secondary  **********/
+  --color-secondary: #4a3d55;
+  --color-secondary-lighter: #5b4c68;
+  --color-secondary-dark: #3a2f44;
+  --color-on-secondary: #f6ecd9;
 
-  --color-text-primary: #ffffff;
-  --color-text-primary-soft: #c9ccd6;
-  --color-text-secondary: #000000;
-  --color-text-yellow: #fbb954;
+  /********** Backgrounds  **********/
+  --color-bg: #1d1822;
+  --color-bg-darker: #2b2331;
+  --color-bg-md: #382e40;
+  --color-bg-header: #16121b;
+  --color-bg-light: #f7eddb;
+  --color-bg-field: #fffaf1;
+
+  /********** Text  **********/
+  --color-text-primary: #f6ecd9;
+  --color-text-primary-soft: #cfc1ad;
+  --color-text-secondary: #2a1f2c;
+  --color-text-secondary-soft: #5e4e58;
+  --color-text-yellow: #ffd45c;
+
+  /********** Wood  **********/
+  --color-wood: #9a6440;
+  --color-wood-dark: #6b4029;
+  --color-tile: #a4917b;
 
   /********** Semantic colors  **********/
-  --color-success: #165a4c;
-  --color-success-lighter: #239063;
-  --color-success-dark: #10453a;
-  --color-warning: #f9c22b;
-  --color-danger: #b33831;
-  --color-danger-lighter: #e83b3b;
-  --color-danger-dark: #6e2727;
+  --color-success: #7fb685;
+  --color-success-lighter: #95c99a;
+  --color-success-dark: #5f9466;
+  --color-warning: #f2b04a;
+  --color-danger: #e0746a;
+  --color-danger-lighter: #ec8c83;
+  --color-danger-dark: #b8564d;
+
+  /********** Focus  **********/
+  --color-focus: #8fe3ff;
+  --color-focus-paper: #1f5fd6;
+  --focus-ring: var(--color-focus);
 
   /********** Borders  **********/
-  --border-lighter: #313638;
-  --border-dark: #222627;
+  --border-lighter: #3a2f44;
+  --border-dark: #120e15;
   --shadow-offset: 4px;
   --border-width: 2px;
   --border-width-thicker: 4px;
