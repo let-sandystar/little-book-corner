@@ -11,12 +11,17 @@ interface IRoomPreviewProps {
 
 const RoomPreview = ({ placedItems, onOpenRoom }: IRoomPreviewProps) => {
   return (
-    <Card>
-      <RoomScene placedItems={placedItems} className={styles.Img} />
+    <Card className={styles.RoomPreview}>
+      <h2>Your room</h2>
+      <div className={styles.Frame}>
+        <RoomScene placedItems={placedItems} />
+      </div>
+      <p className={styles.Count}>
+        {placedItems.length} {placedItems.length === 1 ? "item" : "items"}{" "}
+        placed
+      </p>
       {onOpenRoom && (
-        <div className="button-group">
-          <Button label="Go to my room" onClick={onOpenRoom} />
-        </div>
+        <Button label="Manage room" buttonType="secondary" onClick={onOpenRoom} />
       )}
     </Card>
   );
