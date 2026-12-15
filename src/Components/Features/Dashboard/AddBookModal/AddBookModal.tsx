@@ -1,12 +1,12 @@
 import Modal from "@/Components/Blocks/Modal/Modal";
 import BookFormModal from "@/Components/Features/Dashboard/BookFormModal/BookFormModal";
+import { BookFormMode } from "@/Components/Features/Dashboard/BookFormModal/BookFormFields";
 import SearchBookPanel from "@/Components/Features/Dashboard/SearchBookPanel/SearchBookPanel";
 import { Book, ReadingBook, TBRBook } from "@/types/Book.types";
 import { useState } from "react";
 import styles from "./AddBookModal.module.css";
 
 type AddBookTab = "manual" | "search";
-type BookFormMode = "current" | "tbr";
 
 interface IAddBookModalProps {
   show: boolean;
