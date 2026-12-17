@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Little Book Corner
 
-## Getting Started
+Little Book Corner turns reading into a cozy gaming experience. Log your books, earn coins and build your own virtual reading corner.
 
-First, run the development server:
+**Live demo:** https://little-book-corner.vercel.app/
+
+## How it works
+
+1. **Add books** to your TBR shelf or set them as currently reading, and log your progress as you read.
+2. **Earn coins** by finishing books. Every completed book grants 30 coins and exploring genres or reading within target date grants a bonus.
+3. **Decorate your room** by spending coins on furniture, decorations, wallpapers and more.
+
+## Features
+
+- Dashboard for managing your TBR shelf, current reads and finished books
+- Browse books through Google Books API
+- Reading progress tracking
+- Coin system with bonuses
+- Virtual room you can furnish and decorate
+
+## Tech stack
+
+- [Next.js](https://nextjs.org/) and [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Storybook](https://storybook.js.org/) for developing and documenting UI components
+- [Vitest](https://vitest.dev/) for unit tests
+- Deployed on [Vercel](https://vercel.com/)
+
+## Data storage
+
+There is currently no backend or database. All data (books, progress, coins and room decorations) is stored in the browser's `localStorage`. This means:
+
+- Your data stays on your device and is not synced across browsers or devices.
+- Clearing your browser data will reset your progress.
+
+## Getting started
 
 ```bash
+git clone https://github.com/let-sandystar/little-book-corner
+cd little-book-corner
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Other scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run storybook   # Start Storybook
+npm run test        # Run unit tests with Vitest
+npm run build       # Create a production build
+```
 
-## Learn More
+## Project info
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Developed as part of a degree project at Medieinstitutet, Frontend development program, 2026.
