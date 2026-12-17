@@ -1,8 +1,6 @@
 .TBRCard {
-  padding: 16px;
-  background-color: var(--color-bg);
-  width: 320px;
-  flex: 0 0 320px;
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-md);
   min-height: 180px;
 
   display: grid;
@@ -23,8 +21,18 @@
   flex: 1;
 }
 
+.Info {
+  min-width: 0;
+}
+
+.Info h3 {
+  margin: 0 0 var(--spacing-xs);
+}
+
 .Info p {
+  margin: 0;
   color: var(--color-text-primary-soft);
+  font-size: 0.9375rem;
 }
 
 .Divider {
@@ -32,7 +40,7 @@
   margin: 16px 0;
 
   border: none;
-  border-top: 1px solid var(--border-dark);
+  border-top: var(--border-width) solid var(--border-dark);
 }
 
 .Actions {
@@ -61,6 +69,7 @@
 .Img {
   object-fit: cover;
   background-color: var(--color-bg);
+  border: var(--border-width) solid var(--border-dark);
 }
 
 .NoCover {

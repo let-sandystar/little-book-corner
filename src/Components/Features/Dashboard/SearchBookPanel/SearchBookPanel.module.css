@@ -7,9 +7,10 @@
 
 .ResultItem {
   overflow: hidden;
-  border: 1px solid var(--border-dark);
-  background-color: var(--color-bg-darker);
-  box-shadow: 0 var(--shadow-offset) 0 var(--border-dark);
+  border: var(--border-width) solid var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-field);
+  box-shadow: 0 3px 0 var(--color-text-secondary);
 }
 
 .ResultButton {
@@ -24,17 +25,16 @@
   cursor: pointer;
   text-align: left;
   font: inherit;
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-darker);
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-field);
   transition: background-color 120ms ease;
 
   &:hover {
-    background-color: var(--color-bg);
+    background-color: #f3e6cf;
   }
 
   &:focus-visible {
-    outline: 3px solid var(--color-primary-lighter);
-    outline-offset: -3px;
+    outline-offset: -6px;
   }
 }
 
@@ -44,7 +44,7 @@
   gap: var(--spacing-xs);
   min-width: 0;
   align-self: center;
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
 }
 
 .Img,
@@ -63,8 +63,8 @@
   display: grid;
   place-items: center;
   padding: 4px;
-  background-color: var(--color-bg);
-  color: var(--color-text-primary);
+  background-color: #eadcc3;
+  color: var(--color-text-secondary);
   font-size: 0.7rem;
   text-align: center;
 }
@@ -73,16 +73,16 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
   opacity: 0.8;
   font-size: 0.875rem;
 }
 
 .PreviewPanel {
   padding: var(--spacing-md);
-  border-top: 1px solid rgb(255 255 255 / 18%);
-  background-color: var(--color-bg);
-  color: var(--color-text-primary);
+  border-top: var(--border-width) dashed var(--color-text-secondary-soft);
+  background-color: #f3e6cf;
+  color: var(--color-text-secondary);
 }
 
 .Title {
@@ -91,7 +91,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.35;
@@ -102,7 +102,7 @@
   width: 9px;
   height: 9px;
   justify-self: center;
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);

@@ -1,6 +1,4 @@
 .Button {
-  width: 320px;
-  flex: 0 0 320px;
   min-height: 180px;
 
   display: flex;
@@ -10,10 +8,22 @@
   gap: 12px;
 
   background: transparent;
-  color: var(--color-text-primary);
+  color: var(--color-text-primary-soft);
   padding: var(--spacing-md);
+  font: inherit;
 
-  border: 2px dashed var(--color-bg);
+  border: var(--border-width) dashed var(--color-text-primary-soft);
+  border-radius: var(--radius-sm);
+
+  &:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-primary);
+  }
+
+  h3,
+  p {
+    margin: 0;
+  }
 
   cursor: pointer;
 }
@@ -27,7 +37,8 @@
 
   border-radius: 50%;
 
-  border: 2px solid var(--color-primary);
+  border: var(--border-width) solid var(--color-primary);
+  color: var(--color-primary);
 
   font-size: 2rem;
 }
