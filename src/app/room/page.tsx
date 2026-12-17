@@ -4,13 +4,14 @@ import { useState } from "react";
 import Button from "@/Components/Elements/Button/Button";
 import Card from "@/Components/Blocks/Card/Card";
 import Currency from "@/Components/Elements/Currency/Currency";
-import RoomPreview from "@/Components/Features/Room/RoomPreview/RoomPreview";
+import RoomScene from "@/Components/Features/Room/RoomScene/RoomScene";
 import ShopPanel from "@/Components/Features/Room/ShopPanel/ShopPanel";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import useWallet from "@/hooks/useWallet";
 import useRoom from "@/hooks/useRoom";
 import { ShopItem } from "@/data/shopItems";
 import { FinishedBook } from "@/types/Book.types";
+import styles from "./page.module.css";
 
 const Room = () => {
   const [showShop, setShowShop] = useState(false);
@@ -25,17 +26,34 @@ const Room = () => {
   };
 
   return (
-    <main>
-      <h1>My room</h1>
-      <Card>
-        <Currency amount={balance} size="large" />
-      </Card>
-      <Button
-        label="Open shop"
-        buttonType="secondary"
-        onClick={() => setShowShop(true)}
-      />
-      <RoomPreview placedItems={placedItems} />
+    <main className={styles.Page}>
+      <header className={styles.Header}>
+        <div>
+          <p className={styles.Eyebrow}>Room</p>
+          <h1>Your room</h1>
+          <p className={styles.Count}>
+            {placedItems.length} {placedItems.length === 1 ? "item" : "items"}{" "}
+            placed
+          </p>
+        </div>
+        <div className={styles.Actions}>
+          <Card className={styles.Wallet}>
+            <span className={styles.WalletLabel}>Your coins</span>
+            <Currency amount={balance} size="large" />
+          </Card>
+          <Button
+            label="Open shop"
+            buttonType="primary"
+            size="large"
+            onClick={() => setShowShop(true)}
+          />
+        </div>
+      </header>
+
+      <div className={styles.Frame}>
+        <RoomScene placedItems={placedItems} />
+      </div>
+
       <ShopPanel
         show={showShop}
         onClose={() => setShowShop(false)}

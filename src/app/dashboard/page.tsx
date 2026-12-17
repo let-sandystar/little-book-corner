@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import useWallet from "@/hooks/useWallet";
 import useRoom from "@/hooks/useRoom";
 import Currency from "@/Components/Elements/Currency/Currency";
+import styles from "./page.module.css";
 
 export default function Dashboard() {
   const {
@@ -41,23 +42,35 @@ export default function Dashboard() {
   const { placedItems } = useRoom();
 
   return (
-    <main>
-      <h1>Dashboard</h1>
-      <Card>
-        <Currency amount={balance} size="large" />
-      </Card>
-      <RoomPreview
-        placedItems={placedItems}
-        onOpenRoom={() => router.push("/room")}
-      />
-      <CurrentReadingCard
-        readingBook={readingBook}
-        onAddBook={() => openModal("addBook")}
-        onLogProgress={() => openModal("logProgress")}
-        onEdit={() => openModal("editBook")}
-        onFinishedBook={finishReading}
-        reward={readingBookReward}
-      />
+    <main className={styles.Page}>
+      <header className={styles.Header}>
+        <div>
+          <p className={styles.Eyebrow}>Dashboard</p>
+          <h1>Welcome, reader</h1>
+        </div>
+        <Card className={styles.Wallet}>
+          <span className={styles.WalletLabel}>Your coins</span>
+          <Currency amount={balance} size="large" />
+        </Card>
+      </header>
+
+      <div className={styles.Grid}>
+        <CurrentReadingCard
+          readingBook={readingBook}
+          onAddBook={() => openModal("addBook")}
+          onLogProgress={() => openModal("logProgress")}
+          onEdit={() => openModal("editBook")}
+          onFinishedBook={finishReading}
+          reward={readingBookReward}
+        />
+
+        <aside className={styles.Aside}>
+          <RoomPreview
+            placedItems={placedItems}
+            onOpenRoom={() => router.push("/room")}
+          />
+        </aside>
+      </div>
 
       <Bookshelf
         TBRBooks={tbrBooks}
