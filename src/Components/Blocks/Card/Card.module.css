@@ -1,8 +1,21 @@
 .Card {
-  background: var(--color-bg-darker);
+  padding: var(--spacing-lg);
+
   border: var(--border-width) solid var(--border-dark);
-
+  border-radius: var(--radius-sm);
   box-shadow: 0 var(--shadow-offset) 0 var(--border-dark);
+}
 
-  padding: var(--spacing-md);
+.surface {
+  background: var(--color-bg-darker);
+  color: var(--color-text-primary);
+}
+
+.paper {
+  --focus-ring: var(--color-focus-paper);
+  --color-danger: #a8392f;
+  --color-text-primary-soft: var(--color-text-secondary-soft);
+
+  background: var(--color-bg-light);
+  color: var(--color-text-secondary);
 }
