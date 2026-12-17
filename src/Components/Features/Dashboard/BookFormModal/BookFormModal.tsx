@@ -76,10 +76,10 @@ const BookFormModal = ({
 
   const actions = (
     <>
-      <Button buttonType="danger" label="Cancel" onClick={onClose} />
+      <Button buttonType="ghost" label="Cancel" onClick={onClose} />
       {defaultBook && onDelete && (
         <Button
-          buttonType="secondary"
+          buttonType="danger"
           label="Delete book"
           onClick={() => {
             onDelete();

@@ -1,0 +1,54 @@
+.Layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+
+.Fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+
+  > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.CoverColumn {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.Cover,
+.NoCover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border: var(--border-width-thicker) solid var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+}
+
+.Cover {
+  object-fit: cover;
+}
+
+.NoCover {
+  display: grid;
+  place-items: center;
+  background: #eadcc3;
+  color: var(--color-text-secondary-soft);
+  border-style: dashed;
+}
+
+@media (max-width: 640px) {
+  .Layout,
+  .Fields {
+    grid-template-columns: 1fr;
+  }
+
+  .CoverColumn {
+    grid-template-columns: 96px 1fr;
+    align-items: end;
+  }
+}
