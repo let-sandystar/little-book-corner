@@ -44,7 +44,7 @@ const Offcanvas = ({
           {title && <h2>{title}</h2>}
           <Button
             label="X"
-            buttonType="danger"
+            buttonType="ghost"
             size="xsmall"
             onClick={closeCallback}
             ariaLabel="Close panel"
