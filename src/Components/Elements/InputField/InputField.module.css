@@ -1,49 +1,54 @@
 .Wrapper {
   display: grid;
-  gap: var(--spacing-sm);
-  font-weight: bold;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.Label {
+  font-weight: 600;
+  color: inherit;
+}
+
+.Input {
+  width: 100%;
+  min-height: 48px;
+  padding-inline: var(--spacing-md);
+
+  font: inherit;
+  font-size: 1.0625rem;
+
+  background-color: var(--color-bg-field);
+  color: var(--color-text-secondary);
+  border: var(--border-width) solid var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 3px 0 rgb(42 31 44 / 12%);
+
+  &[type="file"] {
+    padding: 10px var(--spacing-sm);
+    font-size: 0.9375rem;
+  }
+
+  &::placeholder {
+    color: var(--color-text-secondary-soft);
+  }
+
+  &:disabled {
+    background-color: #eee4d3;
+    border-color: var(--color-tile);
+    color: var(--color-text-secondary-soft);
+    cursor: not-allowed;
+  }
 }
 
 .Error {
   .Input {
-    color: var(--color-danger);
-    border: 3px solid var(--color-danger);
-
-    box-shadow: 0 var(--shadow-offset) 0 var(--color-danger);
+    border-color: var(--color-danger);
+    border-width: 3px;
   }
 
   .Text {
+    margin: 0;
     color: var(--color-danger);
-    padding: 0px 15px;
-    margin: 0px;
-  }
-}
-
-.Label {
-  color: #222222;
-}
-
-.Input {
-  height: 50px;
-  border: 2px solid var(--border-dark);
-  padding-inline: var(--spacing-md);
-  background-color: var(--color-bg-light);
-  color: var(--color-text-secondary);
-
-  &:hover {
-    border: 1px solid var(--border-lighter);
-  }
-  &:active {
-    color: #222222;
-  }
-  &:focus-visible {
-    box-shadow:
-      0 var(--shadow-offset) 0 var(--border-dark),
-      0 0 0 2px var(--color-bg-darker);
-  }
-  &:disabled {
-    background-color: #f2f2f2;
-    border: 1px solid #cccccc;
-    color: #949494;
+    font-size: 0.9375rem;
   }
 }
