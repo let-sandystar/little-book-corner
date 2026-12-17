@@ -49,7 +49,7 @@ const LogProgressModal = ({
       title="Log your reading progress"
       footerArea={
         <>
-          <Button buttonType="danger" label="Cancel" onClick={onClose} />{" "}
+          <Button buttonType="ghost" label="Cancel" onClick={onClose} />{" "}
           <Button
             type="submit"
             label="Add"
