@@ -21,7 +21,7 @@ const ConfirmDeleteModal = ({
       title={`Delete ${object}`}
       subTitle={`Are you sure you want to delete "${object}"?`}
     >
-      <Button buttonType="secondary" label="Delete" onClick={onConfirm} />
+      <Button buttonType="danger" label="Delete" onClick={onConfirm} />
     </Modal>
   );
 };
