@@ -1,47 +1,53 @@
 .Button {
-  border: none;
+  font-family: var(--font-geist-pixel);
+  font-weight: 600;
+  line-height: 1.1;
   cursor: pointer;
-  font-family: var(--font-pixelify);
-  color: var(--color-text-primary);
-  border: 2px solid var(--border-dark);
 
+  border: var(--border-width) solid var(--border-dark);
   border-bottom-width: 6px;
+  border-radius: var(--radius-sm);
 
-  transition: transform 0.1s;
+  transition:
+    transform 0.1s,
+    background-color 0.1s;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
 
   &:active:not(:disabled) {
-    transform: translateY(2px);
-    box-shadow: 0 var(--border-width) 0 var(--border-lighter);
+    transform: translateY(4px);
+    border-bottom-width: var(--border-width);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    color: var(--color-text-primary-soft);
+    border-bottom-width: var(--border-width);
+    transform: translateY(4px);
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--color-secondary-dark),
+      var(--color-secondary-dark) 6px,
+      var(--color-secondary) 6px,
+      var(--color-secondary) 12px
+    );
   }
 }
 
-.Button:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-  filter: grayscale(25%);
-  border-bottom-width: 2px;
-  transform: none;
-}
-
-.Button:disabled:hover {
-  opacity: 0.7;
-  filter: grayscale(25%);
-  border-bottom-width: 2px;
-  transform: none;
-}
-
 .xsmall {
-  padding: 4px 8px;
-  font-size: 0.75rem;
+  padding: 6px 10px;
+  font-size: 0.875rem;
 }
 
 .small {
   padding: 8px 12px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .medium {
-  padding: 12px 16px;
+  padding: 12px 18px;
   font-size: 1rem;
 }
 
@@ -52,49 +58,47 @@
 
 .primary {
   background-color: var(--color-primary);
+  color: var(--color-on-primary);
 
   &:hover:not(:disabled) {
     background-color: var(--color-primary-lighter);
-  }
-
-  &:active:not(:disabled) {
-    background-color: var(--color-primary-dark);
   }
 }
 
 .secondary {
   background-color: var(--color-secondary);
-  color: var(--color-text-secondary);
+  color: var(--color-on-secondary);
 
   &:hover:not(:disabled) {
-    background-color: var(--color-warning);
-  }
-
-  &:active:not(:disabled) {
-    background-color: var(--color-secondary-dark);
+    background-color: var(--color-secondary-lighter);
   }
 }
 
 .success {
   background-color: var(--color-success);
+  color: var(--color-on-primary);
 
   &:hover:not(:disabled) {
     background-color: var(--color-success-lighter);
   }
-
-  &:active:not(:disabled) {
-    background-color: var(--color-success-dark);
-  }
 }
 
 .danger {
-  background-color: var(--color-danger);
+  background-color: transparent;
+  color: var(--color-danger);
+  border-color: var(--color-danger);
 
   &:hover:not(:disabled) {
-    background-color: var(--color-danger-lighter);
+    background-color: rgb(224 116 106 / 15%);
   }
+}
 
-  &:active:not(:disabled) {
-    background-color: var(--color-danger-dark);
+.ghost {
+  background-color: transparent;
+  color: inherit;
+  border-color: currentColor;
+
+  &:hover:not(:disabled) {
+    background-color: rgb(127 127 127 / 15%);
   }
 }

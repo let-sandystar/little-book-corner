@@ -9,6 +9,7 @@ export const ButtonType = {
   secondary: "secondary",
   success: "success",
   danger: "danger",
+  ghost: "ghost",
 };
 
 export const ButtonSize = {
