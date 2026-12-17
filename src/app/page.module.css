@@ -102,8 +102,8 @@
   font-family: var(--font-silkscreen);
   font-size: 1.5rem;
 
-  background-color: var(--color-secondary);
-  color: var(--color-text-secondary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
   border: var(--border-width) solid var(--border-dark);
   box-shadow: 0 var(--shadow-offset) 0 var(--border-dark);
 }
