@@ -24,12 +24,14 @@ const Navbar = () => {
         <Link
           href="/dashboard"
           className={pathname === "/dashboard" ? styles.Active : ""}
+          aria-current={pathname === "/dashboard" ? "page" : undefined}
         >
           Dashboard
         </Link>
         <Link
           href="/room"
           className={pathname === "/room" ? styles.Active : ""}
+          aria-current={pathname === "/room" ? "page" : undefined}
         >
           Room
         </Link>
