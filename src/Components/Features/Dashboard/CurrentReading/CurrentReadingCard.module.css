@@ -1,20 +1,63 @@
-.Finished {
-  border: var(--border-width) solid var(--color-secondary-dark);
+.CurrentReading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--spacing-lg);
+  align-items: start;
 }
 
-.Progress {
-  background-color: var(--color-bg);
+.Finished {
+  border-color: var(--color-success-dark);
+  box-shadow: 0 var(--shadow-offset) 0 var(--color-success-dark);
+}
+
+.Eyebrow {
+  margin: 0 0 var(--spacing-xs);
+  color: var(--color-text-secondary-soft);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.875rem;
+}
+
+.Cover {
+  width: clamp(110px, 16vw, 160px);
+}
+
+.Img,
+.NoCover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border: var(--border-width-thicker) solid var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 var(--shadow-offset) 0 rgb(42 31 44 / 35%);
 }
 
 .Img {
-  width: clamp(120px, 20vw, 180px);
-  border: 8px solid #1a1829;
-  box-shadow: 0 var(--border-width) 0 var(--border-dark);
-  margin-top: var(--spacing-md);
+  object-fit: cover;
+}
+
+.NoCover {
+  display: grid;
+  place-items: center;
+  background: #eadcc3;
+  font-size: 2.5rem;
+}
+
+.Content {
+  display: grid;
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.Title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+  overflow-wrap: anywhere;
 }
 
 .InfoText {
-  color: var(--color-text-primary-soft);
+  margin: 0;
+  color: var(--color-text-secondary-soft);
 }
 
 .Genres {
@@ -23,10 +66,38 @@
   gap: var(--spacing-sm);
 }
 
+.Progress {
+  margin-top: var(--spacing-sm);
+
+  --color-bg-darker: #3a2f44;
+}
+
 .Goal {
+  margin: 0;
   padding: var(--spacing-sm) var(--spacing-md);
 
-  background-color: var(--color-bg);
-  border-left: var(--border-width-thicker) solid var(--color-secondary);
-  color: var(--color-text-primary);
+  background-color: #f0e0c0;
+  border-left: var(--border-width-thicker) solid var(--color-primary-dark);
+  border-radius: var(--radius-sm);
+}
+
+.Empty {
+  display: grid;
+  gap: var(--spacing-sm);
+  justify-items: start;
+
+  h2,
+  p {
+    margin: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .CurrentReading {
+    grid-template-columns: 1fr;
+  }
+
+  .Cover {
+    width: 120px;
+  }
 }
