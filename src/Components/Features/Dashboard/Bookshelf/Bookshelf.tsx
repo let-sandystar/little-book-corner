@@ -26,6 +26,7 @@ const Bookshelf = ({
 
   return (
     <Card className={styles.Shelf}>
+      <h2 className={styles.Heading}>Your bookshelf</h2>
       <div className={styles.Tabs} role="tablist" aria-label="Book shelves">
         <button
           className={`${styles.Tab} ${
@@ -36,7 +37,7 @@ const Bookshelf = ({
           aria-selected={activeShelf === "tbr"}
           onClick={() => setActiveShelf("tbr")}
         >
-          Books to read
+          To read · {TBRBooks.length}
         </button>
 
         <button
@@ -48,7 +49,7 @@ const Bookshelf = ({
           aria-selected={activeShelf === "finished"}
           onClick={() => setActiveShelf("finished")}
         >
-          Finished books
+          Finished · {FinishedBooks.length}
         </button>
       </div>
 

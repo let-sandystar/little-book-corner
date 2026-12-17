@@ -1,32 +1,39 @@
 .Shelf {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--spacing-md);
   min-width: 0;
+}
+
+.Heading {
+  margin: 0;
 }
 
 .Tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--spacing-sm);
-  border-bottom: 2px solid var(--border-dark);
-  flex-shrink: 0;
 }
 
 .Tab {
   padding: var(--spacing-sm) var(--spacing-md);
-  border: 0;
-  border-bottom: 3px solid transparent;
-  background: transparent;
-  color: var(--color-text-primary);
-  cursor: pointer;
-  font: inherit;
-}
 
-.Tab:hover {
-  color: var(--color-primary-lighter);
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-text-primary-soft);
+  background: transparent;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
 }
 
 .ActiveTab {
-  border-bottom-color: var(--color-primary-lighter);
-  font-weight: 700;
+  color: var(--color-text-primary);
+  background: var(--color-bg-md);
+  border-color: var(--border-dark);
+  box-shadow: 0 3px 0 var(--border-dark);
 }
